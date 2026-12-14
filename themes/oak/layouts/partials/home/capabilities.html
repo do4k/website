@@ -1,0 +1,24 @@
+<section class="section" id="what">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="section-head__index">01</span>
+      <div>
+        <h2>Backend systems, from API to metal.</h2>
+        <p>Most of my work lives in the backend, between the API and the operating system. These are the four things I'd put on the wall.</p>
+      </div>
+    </div>
+
+    <div class="capabilities">
+      {{- range $i, $c := hugo.Data.capabilities }}
+      <article class="capability" data-reveal style="--delay:{{ mul $i 70 }}ms">
+        <div class="capability__icon">{{ partial "icon.html" (dict "name" $c.icon "size" 20) }}</div>
+        <h3>{{ $c.title }}</h3>
+        <p>{{ $c.text }}</p>
+        <div class="capability__tags">
+          {{- range $c.tags }}<span class="chip">{{ . }}</span>{{ end }}
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>

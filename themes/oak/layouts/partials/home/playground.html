@@ -1,0 +1,30 @@
+<section class="section" id="playground">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="section-head__index">03</span>
+      <div>
+        <h2>The stack I reach for.</h2>
+        <p>Not a skills matrix, just the tools that are currently on the desk. Some are for work, some are for the joy of making the terminal do something new.</p>
+      </div>
+    </div>
+
+    <div class="playground">
+      {{- range $i, $group := hugo.Data.tech }}
+      <div class="tech-group" data-reveal style="--delay:{{ mul $i 60 }}ms">
+        <div class="tech-group__head">
+          {{ partial "icon.html" (dict "name" $group.icon "size" 16) }}
+          <h3>{{ $group.name }}</h3>
+        </div>
+        <div class="tech-group__items">
+          {{- range $group.items }}<span class="chip">{{ . }}</span>{{ end }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
+
+    <p class="playground__note" data-reveal>
+      {{ partial "icon.html" (dict "name" "spark" "size" 15) }}
+      Currently going deeper on Rust ownership, GPU-rendered UI with Rune, and how far I can push agent-assisted development without losing the plot.
+    </p>
+  </div>
+</section>

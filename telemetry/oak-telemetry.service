@@ -1,0 +1,19 @@
+[Unit]
+Description=Report a desktop snapshot to danoak.dev
+Documentation=https://github.com/do4k/website/tree/main/telemetry
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/oak-telemetry --once
+EnvironmentFile=-%h/.config/oak-telemetry/env
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Reads only; the reporter has no reason to write outside its own config.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=default.target

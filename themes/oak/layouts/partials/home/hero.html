@@ -1,0 +1,92 @@
+{{- $hero := site.Params.hero -}}
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__content" data-reveal>
+        <a class="status-pill" href="{{ "/cv/" | relURL }}">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ $hero.status | default "Senior Backend Software Engineer" }}</span>
+          <span aria-hidden="true" style="opacity:.4">→</span>
+        </a>
+
+        <h1>{{ $hero.headline }} <span class="grad">{{ $hero.headline_accent }}</span></h1>
+
+        <p class="hero__intro">{{ $hero.intro | safeHTML }}</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work">
+            See the work
+            {{ partial "icon.html" (dict "name" "arrow-down" "size" 17) }}
+          </a>
+          <a class="btn" href="{{ "/cv/" | relURL }}">
+            {{ partial "icon.html" (dict "name" "doc" "size" 17) }}
+            View CV
+          </a>
+          <a class="btn btn--ghost" href="{{ "/blog/" | relURL }}">
+            {{ partial "icon.html" (dict "name" "book" "size" 17) }}
+            Read the blog
+          </a>
+        </div>
+
+        <dl class="hero__stats">
+          <div class="stat">
+            <dt class="stat__value">10M+</dt>
+            <dd class="stat__label">requests per day</dd>
+          </div>
+          <div class="stat">
+            <dt class="stat__value">&lt;200ms</dt>
+            <dd class="stat__label">platform SLA</dd>
+          </div>
+          <div class="stat">
+            <dt class="stat__value">100k</dt>
+            <dd class="stat__label">payments per day</dd>
+          </div>
+          <div class="stat">
+            <dt class="stat__value">10x</dt>
+            <dd class="stat__label">p99 latency</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero__terminal" data-reveal style="--delay:120ms">
+        <div class="terminal" data-terminal>
+          <div class="terminal__bar">
+            <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal__title">dan@danoak: shell</span>
+            <span class="terminal__tag">interactive</span>
+          </div>
+          <div class="terminal__body" data-terminal-output role="log" aria-live="polite" aria-label="Terminal output"></div>
+          <noscript>
+            <div class="terminal__line" style="padding:0 1.05rem .5rem;color:#7d8ca6">
+              JavaScript is disabled. The shell stays quiet, but everything else on this page still works.
+            </div>
+          </noscript>
+          <form class="terminal__form" data-terminal-form autocomplete="off">
+            <span aria-hidden="true">❯</span>
+            <label class="sr-only" for="terminal-input">Terminal command</label>
+            <input id="terminal-input" type="text" placeholder="try: whoami" spellcheck="false" autocapitalize="off">
+          </form>
+          <div class="terminal-hints" aria-label="Suggested commands">
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="stack">stack</button>
+            <button type="button" data-cmd="now">now</button>
+            <button type="button" data-cmd="cv">cv</button>
+            <button type="button" data-cmd="contact">contact</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {{- range hugo.Data.marquee }}
+    <span class="marquee__item">{{ . }}</span>
+    {{- end }}
+    {{- range hugo.Data.marquee }}
+    <span class="marquee__item">{{ . }}</span>
+    {{- end }}
+  </div>
+</div>

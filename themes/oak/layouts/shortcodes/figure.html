@@ -1,0 +1,15 @@
+{{- $src := .Get "src" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- $name := path.Base $src -}}
+{{- $img := .Page.Resources.GetMatch $name -}}
+<figure>
+  {{- with $img }}
+  <img src="{{ .RelPermalink }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
+  {{- else }}
+  <img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy">
+  {{- end }}
+  {{- with $caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

@@ -1,0 +1,41 @@
+- when: "Now"
+  title: "Senior Software Engineer, Backend"
+  org: "Just Eat Takeaway.com"
+  current: true
+  text: "Backend systems for sponsored listings and retail media. I lead the consolidation of the Takeaway.com and Just Eat ad platforms into Unified TopRank, a platform handling 10M+ requests a day on sub-200ms SLAs."
+  chips: ["C#", ".NET 10", "AWS", "Kafka", "DynamoDB"]
+
+- when: "2022 to 2025"
+  title: "Senior Software Engineer, Backend"
+  org: "ClearBank"
+  current: false
+  text: "Faster Payments, handling around 100,000 outbound payments a day. Automated regulatory reporting, ran Terraform and Kubernetes deployments, and started the associates guild for graduates."
+  chips: [".NET", "Terraform", "Kubernetes", "Payments"]
+
+- when: "2021 to 2022"
+  title: "Software Engineer"
+  org: "OVO Energy"
+  current: false
+  text: "Scala microservices for smart meter booking, OVO's first AWS Lambda proof of concept, and .NET tooling for a 3.5 million customer migration."
+  chips: ["Scala", "AWS Lambda", ".NET"]
+
+- when: "Since 2011"
+  title: "Open-source maintainer"
+  org: "Various"
+  current: false
+  text: "A long tail of tools: Acorn, Open G Hub, OpenFingerReader, eolens, ghtop, OakTree, OpenWealth. Some solve my own problems; all of them teach me something. A few have users I've never met, which never stops being strange."
+  chips: ["Rust", "C#", "Go", "TypeScript"]
+
+- when: "Pre-LLM era"
+  title: "Acorn server emulator"
+  org: "Endless Online"
+  current: false
+  text: "Wrote an Endless Online server emulator from scratch in C#, based on a C++ implementation, when \"AI pair programmer\" meant a Stack Overflow tab and a lot of packet captures."
+  chips: ["C#", ".NET", "TCP", "EF Core"]
+
+- when: "2012"
+  title: "First professional role"
+  org: "Original Software"
+  current: false
+  text: "Started as an apprentice software engineer in Basingstoke, while an ASCII Minecraft in Pascal and a PHP social network for college were still the most ambitious things I'd built."
+  chips: ["C#", "Pascal", "PHP"]

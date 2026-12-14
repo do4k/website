@@ -1,0 +1,30 @@
+{{- $page := . -}}
+{{- $img := false -}}
+{{- $tags := $page.Params.tags | default slice -}}
+{{- $glyphs := slice ">_" "{}" "//" "#!" "::" "[]" -}}
+{{- $glyph := index $glyphs (mod $page.Date.Day (len $glyphs)) -}}
+{{- with $page.Params.image }}{{ $img = $page.Resources.Get . }}{{ end -}}
+<article class="post-card" data-tags="{{ delimit ($page.Params.tags | default slice) "|" }}" data-reveal>
+  <div class="post-card__media">
+    {{- if $img }}
+    <img src="{{ $img.RelPermalink }}" alt="" loading="lazy" width="800" height="450">
+    {{- else }}
+    <div class="post-card__fallback" aria-hidden="true">
+      <b>{{ $glyph }}</b>
+      <span>{{ index $tags 0 | default "notes" }}</span>
+    </div>
+    {{- end }}
+  </div>
+  <div class="post-card__body">
+    <div class="post-card__meta">
+      <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2 Jan 2006" }}</time>
+      <i>·</i>
+      <span>{{ $page.ReadingTime }} min read</span>
+    </div>
+    <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+    <p>{{ $page.Description | default ($page.Summary | plainify) | truncate 130 }}</p>
+    <div class="post-card__tags">
+      {{- range first 2 $tags }}<span class="chip">{{ . }}</span>{{ end }}
+    </div>
+  </div>
+</article>

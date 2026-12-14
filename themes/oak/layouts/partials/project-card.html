@@ -1,0 +1,44 @@
+{{- $p := . -}}
+{{- $cls := "project" -}}
+{{- if $p.featured }}{{ $cls = printf "%s project--featured" $cls }}{{ end -}}
+{{- with $p.size }}{{ $cls = printf "%s project--%s" $cls . }}{{ end -}}
+<article class="{{ $cls }}" data-reveal>
+  <div class="project__top">
+    <span class="project__index">{{ $p.year }}</span>
+    {{- if $p.status }}
+    <span class="badge badge--{{ $p.statusKind | default "live" }}">
+      {{- if eq ($p.statusKind | default "live") "live" }}<span class="live-dot" aria-hidden="true" style="width:5px;height:5px"></span>{{ end -}}
+      {{ $p.status }}
+    </span>
+    {{- end }}
+  </div>
+
+  <h3>
+    <a href="{{ $p.url }}" target="_blank" rel="noopener">{{ $p.name }}</a>
+    {{ partial "icon.html" (dict "name" "external" "size" 16) }}
+  </h3>
+  <p class="project__tagline">{{ $p.tagline }}</p>
+  <div class="project__desc">{{ $p.summary | markdownify }}</div>
+
+  {{- with $p.details }}
+  <details class="deep-dive">
+    <summary>How it works</summary>
+    <ul>
+      {{- range . }}
+      <li>{{ . | markdownify }}</li>
+      {{- end }}
+    </ul>
+  </details>
+  {{- end }}
+
+  <div class="project__foot">
+    <div class="chips">
+      {{- range first 5 $p.stack }}<span class="chip">{{ . }}</span>{{ end }}
+    </div>
+    <div class="project__links">
+      <a href="{{ $p.url }}" target="_blank" rel="noopener">
+        {{ partial "icon.html" (dict "name" "github" "size" 14) }} source
+      </a>
+    </div>
+  </div>
+</article>

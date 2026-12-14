@@ -1,0 +1,19 @@
+- icon: "cpu"
+  title: "Systems & low-level"
+  text: "The layer where software meets hardware. USB and HID protocol work, Linux drivers, daemons, and the occasional bit of reverse engineering when the documentation doesn't exist."
+  tags: ["Rust", "C#", "HID++", "USB", "D-Bus"]
+
+- icon: "layers"
+  title: "Backend product engineering"
+  text: "Shipping backend systems people depend on. APIs, data models, event pipelines, migrations and performance work in .NET on AWS, including the unglamorous parts that make the launch stick."
+  tags: [".NET", "AWS", "DynamoDB", "PostgreSQL"]
+
+- icon: "terminal"
+  title: "Developer tooling"
+  text: "If I do something twice, it becomes a CLI. Terminal UIs, MCP servers and small sharp tools that remove friction from my own workflow, then get released because someone else probably needs them too."
+  tags: ["Go", "TypeScript", "Bubble Tea", "MCP"]
+
+- icon: "shield"
+  title: "Open-source maintenance"
+  text: "Long-lived projects, docs, releases and CI. Acorn has outlived several laptops. I like code that still builds years later and doesn't require a rewrite every time the fashion changes."
+  tags: ["C#", "Rust", "GitHub Actions", "Docs"]

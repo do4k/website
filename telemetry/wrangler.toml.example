@@ -1,0 +1,9 @@
+# Copy to the repository root as `wrangler.toml` only if you use `wrangler pages dev`.
+# Pages does not need this file when bindings are configured in the dashboard.
+name = "website"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "public"
+
+[[kv_namespaces]]
+binding = "TELEMETRY"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

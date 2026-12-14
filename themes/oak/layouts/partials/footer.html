@@ -1,0 +1,48 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="{{ site.Home.RelPermalink }}">
+          <span class="brand__mark" aria-hidden="true">DO</span>
+          <span class="brand__name">Dan Oak <span>/ backend engineer</span></span>
+        </a>
+        <p>{{ site.Params.hero.intro }}</p>
+        <div class="chips" style="margin-top:1rem">
+          <span class="chip chip--accent">Open to interesting problems</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="{{ site.Home.RelPermalink }}#work">Selected work</a></li>
+          <li><a href="{{ site.Home.RelPermalink }}#playground">Playground</a></li>
+          <li><a href="{{ site.Home.RelPermalink }}#now">Live telemetry</a></li>
+          <li><a href="{{ "/blog/" | relURL }}">Writing</a></li>
+          <li><a href="{{ "/about/" | relURL }}">About</a></li>
+          <li><a href="{{ "/cv/" | relURL }}">CV</a></li>
+          <li><a href="{{ "/uses/" | relURL }}">Uses</a></li>
+          <li><a href="{{ "/archives/" | relURL }}">Archives</a></li>
+          <li><a href="{{ "/search/" | relURL }}">Search</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="{{ site.Params.social.github }}" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="{{ site.Params.social.bluesky }}" target="_blank" rel="noopener">Bluesky ↗</a></li>
+          <li><a href="{{ site.Params.social.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="{{ site.Params.social.kofi }}" target="_blank" rel="noopener">Ko-fi ↗</a></li>
+          <li><a href="mailto:{{ site.Params.social.email }}">{{ site.Params.social.email }}</a></li>
+          <li><a href="{{ with .OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ else }}/index.xml{{ end }}">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {{ site.Params.footer.since }} to {{ now.Year }} Dan Oak<span class="dot">·</span>{{ site.Params.footer.note }}</span>
+      <a class="to-top" href="#main">{{ partial "icon.html" (dict "name" "arrow-up" "size" 13) }} Back to top</a>
+    </div>
+  </div>
+</footer>

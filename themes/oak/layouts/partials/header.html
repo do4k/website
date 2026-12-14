@@ -1,0 +1,39 @@
+<header class="site-header" data-scrolled="false">
+  <div class="header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      <span class="brand__mark" aria-hidden="true">DO</span>
+      <span class="brand__name">Dan Oak <span>/ backend engineer</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {{- range site.Menus.main }}
+      {{- $active := or (eq $.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $.RelPermalink .URL)) }}
+      <a class="nav__link" href="{{ .URL }}"{{ if $active }} aria-current="true"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+
+    <div class="header-actions">
+      <button class="kbd-hint" type="button" data-palette-open title="Open command palette">
+        <span>Jump to…</span>
+        <span class="kbd">⌘</span><span class="kbd">K</span>
+      </button>
+      <button class="icon-btn palette-mobile-trigger" type="button" data-palette-open aria-label="Open command palette" title="Command palette">
+        {{ partial "icon.html" (dict "name" "search" "size" 18) }}
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle colour theme">
+        <span class="theme-icon-sun">{{ partial "icon.html" (dict "name" "sun" "size" 18) }}</span>
+        <span class="theme-icon-moon">{{ partial "icon.html" (dict "name" "moon" "size" 18) }}</span>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        {{ partial "icon.html" (dict "name" "menu" "size" 18) }}
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+  {{- range site.Menus.main }}
+  <a href="{{ .URL }}">{{ .Name }}</a>
+  {{- end }}
+  <a href="{{ site.Params.social.github }}" target="_blank" rel="noopener">GitHub ↗</a>
+</nav>

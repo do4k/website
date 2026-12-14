@@ -1,0 +1,101 @@
+{{- $title := site.Title -}}
+{{- if not .IsHome -}}
+  {{- $title = printf "%s | %s" .Title site.Title -}}
+{{- end -}}
+{{- $desc := .Description | default .Summary | default site.Params.description -}}
+{{- $desc = $desc | plainify | truncate 180 -}}
+{{- $ogImage := "/profile-picture.jpg" | absURL -}}
+{{- with .Params.image -}}
+  {{- with $.Resources.Get . -}}
+    {{- $ogImage = .Permalink -}}
+  {{- end -}}
+{{- end -}}
+{{- if .IsHome -}}{{- $ogImage = "/logo-512.png" | absURL -}}{{- end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="theme-color" content="#04060c">
+<meta name="oak-email" content="{{ site.Params.social.email }}">
+<meta name="telemetry-endpoint" content="{{ site.Params.telemetry.endpoint }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{- with site.Params.keywords }}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{- end }}
+
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:locale" content="{{ site.Language.Locale | default "en_GB" }}">
+{{- if .IsPage }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- with .Params.tags }}{{ range . }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}{{ end }}
+{{- end }}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+{{- with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+
+{{- $css := slice (resources.Get "css/chroma.css") (resources.Get "css/main.css") | resources.Concat "css/oak.css" | minify | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+<script>
+  try {
+    var t = localStorage.getItem("oak-theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+  document.documentElement.classList.add("js");
+</script>
+
+{{- if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Dan Oak",
+  "url": {{ site.BaseURL }},
+  "image": {{ "/profile-picture.jpg" | absURL }},
+  "jobTitle": "Senior Backend Software Engineer",
+  "worksFor": { "@type": "Organization", "name": "Just Eat Takeaway.com" },
+  "sameAs": [
+    {{ site.Params.social.github }},
+    {{ site.Params.social.bluesky }},
+    {{ site.Params.social.linkedin }}
+  ],
+  "knowsAbout": ["Backend systems", "Distributed Systems", "C#", "Rust", "Go", "Linux", "Open Source"]
+}
+</script>
+{{- else if and .IsPage (eq .Section "blog") }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ .Title }},
+  "datePublished": {{ .Date.Format "2006-01-02" }},
+  "dateModified": {{ .Lastmod.Format "2006-01-02" }},
+  "author": { "@type": "Person", "name": "Dan Oak", "url": {{ site.BaseURL }} },
+  "image": {{ $ogImage }},
+  "url": {{ .Permalink }}
+}
+</script>
+{{- end }}

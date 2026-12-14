@@ -35,7 +35,7 @@ By zooming in on the immediate "next step," the work remains engaging. I get the
 
 The fundamental reason I don't worry about the timeline is that software integration is rarely a straight line; it is a process of discovery.
 
-In this specific project, the uncertainty isn't just coming from the code—it's coming from the requirements. Our Product team aren't 100% sure what the third party is capable of. They are essentially making guesses about how the integration will work and relying on us, the developers, to figure out the reality as we go.
+In this specific project, the uncertainty isn't just coming from the code, it's coming from the requirements. Our Product team aren't 100% sure what the third party is capable of. They are essentially making guesses about how the integration will work and relying on us, the developers, to figure out the reality as we go.
 
 It creates a strange contrast: the frontend designs we’ve been given are fairly well considered and polished. However, there are little to no actual product requirements from a technical backend point of view. This gap points to a serious lack of knowledge in the business around how the backend works and how complex it is to interact with external APIs.
 
@@ -53,7 +53,7 @@ Instead of internalising the stress of these delays, I focus on **communicating 
 
 I don't get bogged down needing to make decisions for things we don't have the full picture of yet. If a stakeholder asks if a feature is feasible by Friday, and I haven't explored that area yet, I don't panic or over-promise. I simply say, *"I don't know yet, but I will update you as soon as we get to that layer of the discovery."*
 
-This allows me to be a professional partner to the business—giving them the data they need—without acting as a sponge for anxiety.
+This allows me to be a professional partner to the business, giving them the data they need, without acting as a sponge for anxiety.
 
 ## Why I Need to Switch Off
 
@@ -67,4 +67,4 @@ By focusing on *pragmatic progress* rather than *artificial pressure*, I can clo
 
 Ultimately, I believe this mindset leads to better code. Rushing causes mistakes; panic causes burnout.
 
-I take a pragmatic view of what has been done, I assess what needs doing, and I continue moving forward. I work hard, I communicate clearly, and I protect my peace. That is the only way to ensure I’m still enjoying this job—and my life—when the project is finally live.
+I take a pragmatic view of what has been done, I assess what needs doing, and I continue moving forward. I work hard, I communicate clearly, and I protect my peace. That is the only way to ensure I’m still enjoying this job, and my life, when the project is finally live.

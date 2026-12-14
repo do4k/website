@@ -1,0 +1,24 @@
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cta" data-reveal>
+      <div>
+        <h2>Have a backend problem worth solving?</h2>
+        <p>I'm always up for talking about high-throughput services, platform consolidation, developer tooling, or the strange places AI is taking software engineering. The fastest way in is email.</p>
+      </div>
+      <div class="cta__actions">
+        <button class="btn btn--primary" type="button" data-copy="{{ site.Params.social.email }}">
+          {{ partial "icon.html" (dict "name" "mail" "size" 17) }}
+          Copy email
+        </button>
+        <a class="btn" href="{{ "/cv/" | relURL }}">
+          {{ partial "icon.html" (dict "name" "doc" "size" 17) }}
+          View CV
+        </a>
+        <a class="btn btn--ghost" href="{{ site.Params.social.github }}" target="_blank" rel="noopener">
+          {{ partial "icon.html" (dict "name" "github" "size" 17) }}
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

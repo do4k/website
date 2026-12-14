@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- $pages := .RegularPages.ByDate.Reverse -}}
+{{- $isBlog := eq .Section "blog" -}}
+<section class="page-head">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ if .IsHome }}Writing{{ else }}{{ .Title }}{{ end }}</h1>
+    <p>{{ .Description | default (.Summary | plainify) }}</p>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top:0">
+  <div class="wrap">
+    {{- if $isBlog }}
+    {{- $tags := slice -}}
+    {{- range $pages -}}
+      {{- range .Params.tags }}{{ $tags = $tags | append . }}{{ end -}}
+    {{- end -}}
+    {{- $tags = $tags | uniq | sort }}
+    <div class="blog-toolbar">
+      <span class="blog-toolbar__count" data-blog-count>{{ len $pages }} posts</span>
+      <div class="filters" data-blog-filters aria-label="Filter by tag">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">all</button>
+        {{- range $tags }}
+        <button class="filter" type="button" data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+
+    <div class="posts-grid">
+      {{- range $pages }}
+      {{ partial "post-card.html" . }}
+      {{- end }}
+    </div>
+
+    {{- if not $pages }}
+    <p style="color:var(--muted)">Nothing here yet.</p>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

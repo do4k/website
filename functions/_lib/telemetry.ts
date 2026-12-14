@@ -1,0 +1,177 @@
+// Shared helpers for the telemetry API.
+//
+// Deliberately dependency-free: Cloudflare Pages bundles this with esbuild,
+// so there is no runtime package to keep patched.
+
+export interface KVNamespaceLike {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+}
+
+export interface TelemetryEnv {
+  TELEMETRY: KVNamespaceLike;
+  REPORT_TOKEN: string;
+  ALLOWED_ORIGIN?: string;
+}
+
+export interface NowPlaying {
+  title: string;
+  artist: string;
+  album?: string;
+  source: string;
+}
+
+export interface RecentGame {
+  name: string;
+  appId?: number;
+  source: string;
+  playedAt?: string;
+}
+
+export interface Report {
+  host: string;
+  distro: string;
+  distroId: string;
+  kernel: string;
+  desktop: string;
+  uptimeSeconds: number;
+  editor: string;
+  editorVersion: string;
+  project: string;
+  language: string;
+  nowPlaying: NowPlaying | null;
+  recentGame: RecentGame | null;
+  reportedAt: string;
+  version: number;
+}
+
+const MAX_BODY = 8192;
+const MAX_STRING = 160;
+
+export const KEY = "status:desktop";
+export const REPORT_VERSION = 1;
+
+export function corsHeaders(env: TelemetryEnv): Record<string, string> {
+  return {
+    "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
+    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
+}
+
+export function json(data: unknown, status = 200, extra: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...extra,
+    },
+  });
+}
+
+/** Trim, strip control characters, cap the length. */
+export function clean(value: unknown, max = MAX_STRING): string {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+export function cleanNumber(value: unknown, max: number): number {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return Math.min(Math.round(n), max);
+}
+
+/** Constant-time-ish comparison for the bearer token. */
+export function tokenMatches(provided: string, expected: string): boolean {
+  if (!expected || provided.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < provided.length; i += 1) {
+    diff |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+export function bearer(request: Request): string {
+  const header = request.headers.get("Authorization") || "";
+  const match = /^Bearer\s+(.+)$/i.exec(header.trim());
+  return match ? match[1].trim() : "";
+}
+
+function isoOrEmpty(value: unknown): string {
+  const text = clean(value, 40);
+  if (!text) return "";
+  const date = new Date(text);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+}
+
+export function sanitiseReport(input: unknown): Report | null {
+  if (!input || typeof input !== "object") return null;
+  const body = input as Record<string, unknown>;
+
+  const nowPlayingRaw = body.nowPlaying;
+  let nowPlaying: NowPlaying | null = null;
+  if (nowPlayingRaw && typeof nowPlayingRaw === "object") {
+    const np = nowPlayingRaw as Record<string, unknown>;
+    if (clean(np.title)) {
+      nowPlaying = {
+        title: clean(np.title),
+        artist: clean(np.artist),
+        album: clean(np.album),
+        source: clean(np.source) || "unknown",
+      };
+    }
+  }
+
+  const recentRaw = body.recentGame;
+  let recentGame: RecentGame | null = null;
+  if (recentRaw && typeof recentRaw === "object") {
+    const game = recentRaw as Record<string, unknown>;
+    if (clean(game.name)) {
+      recentGame = {
+        name: clean(game.name),
+        appId: cleanNumber(game.appId, 10_000_000) || undefined,
+        source: clean(game.source) || "Steam",
+        playedAt: isoOrEmpty(game.playedAt),
+      };
+    }
+  }
+
+  const report: Report = {
+    host: clean(body.host) || "desktop",
+    distro: clean(body.distro),
+    distroId: clean(body.distroId, 40),
+    kernel: clean(body.kernel),
+    desktop: clean(body.desktop),
+    uptimeSeconds: cleanNumber(body.uptimeSeconds, 60 * 60 * 24 * 365 * 5),
+    editor: clean(body.editor),
+    editorVersion: clean(body.editorVersion, 40),
+    project: clean(body.project),
+    language: clean(body.language, 40),
+    nowPlaying,
+    recentGame,
+    reportedAt: new Date().toISOString(),
+    version: REPORT_VERSION,
+  };
+
+  if (!report.distro && !report.editor && !report.project) return null;
+  return report;
+}
+
+export async function readBody(request: Request): Promise<unknown> {
+  const length = Number(request.headers.get("Content-Length") || 0);
+  if (length && length > MAX_BODY) {
+    throw new Error("payload too large");
+  }
+  const text = await request.text();
+  if (text.length > MAX_BODY) throw new Error("payload too large");
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error("invalid json");
+  }
+}

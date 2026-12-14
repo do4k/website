@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en-GB" }}" data-theme="dark">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="{{ if .IsHome }}is-home{{ else }}is-page{{ end }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas id="constellation" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  {{ partial "header.html" . }}
+
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "palette.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>

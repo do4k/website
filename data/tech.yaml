@@ -1,0 +1,54 @@
+- name: "Languages"
+  icon: "code"
+  items: ["C#", "Rust", "Go", "TypeScript", "JavaScript", "Python", "SQL", "Pascal", "Java", "PHP"]
+
+- name: "Systems & hardware"
+  icon: "cpu"
+  items:
+    - ".NET"
+    - "ASP.NET Core"
+    - "EF Core"
+    - "Tokio"
+    - "HID++"
+    - "hidraw"
+    - "V4L2"
+    - "USB reverse engineering"
+    - "D-Bus"
+    - "PAM"
+    - "Linux internals"
+
+- name: "Web & interfaces"
+  icon: "layers"
+  items: ["React", "Svelte", "Astro", "Hugo", "CSS", "Electron", "Bubble Tea", "Rune"]
+
+- name: "Data & infrastructure"
+  icon: "database"
+  items:
+    - "PostgreSQL"
+    - "SQLite"
+    - "MySQL"
+    - "SQL Server"
+    - "DynamoDB"
+    - "Docker"
+    - "Caddy"
+    - "Cloudflare Pages"
+    - "Cloudflare Workers"
+    - "GitHub Actions"
+    - "OpenTelemetry"
+    - ".NET Aspire"
+    - "AWS"
+
+- name: "AI & tooling"
+  icon: "spark"
+  items:
+    - "OpenCode"
+    - "Claude Code"
+    - "Gemini"
+    - "GitHub Copilot"
+    - "MCP servers"
+    - "Spec-driven development"
+    - "Agent workflows"
+
+- name: "Daily Linux"
+  icon: "monitor"
+  items: ["CachyOS", "Arch", "Kubuntu", "KDE Plasma", "Wayland", "Steam", "Guild Wars 2", "Endless Online", "Logitech G", "Corsair iCUE"]

@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{- $pages := where site.RegularPages "Section" "blog" -}}
+<section class="page-head">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    <p>Everything I've written, newest first.</p>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top:0">
+  <div class="wrap">
+    {{- range $pages.GroupByDate "2006" }}
+    <div class="archive-year">
+      <h2>{{ .Key }}</h2>
+      <ul class="archive-list">
+        {{- range .Pages }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

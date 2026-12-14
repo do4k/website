@@ -1,0 +1,130 @@
+{{ define "main" }}
+{{- $cv := hugo.Data.cv -}}
+<article class="cv">
+  <div class="wrap cv__wrap">
+    <header class="cv-hero">
+      <div class="cv-hero__main">
+        <p class="eyebrow">Curriculum vitae</p>
+        <h1>{{ $cv.name }}</h1>
+        <p class="cv-hero__role">{{ $cv.role }} <span>·</span> {{ $cv.location }}</p>
+        <p class="cv-hero__summary">{{ $cv.summary }}</p>
+        <div class="cv-contact">
+          <a href="mailto:{{ $cv.contact.email }}">{{ partial "icon.html" (dict "name" "mail" "size" 14) }}{{ $cv.contact.email }}</a>
+          <a href="{{ $cv.contact.website }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "link" "size" 14) }}danoak.dev</a>
+          <a href="{{ $cv.contact.github }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "github" "size" 14) }}github.com/do4k</a>
+          <a href="{{ $cv.contact.linkedin }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "linkedin" "size" 14) }}linkedin.com/in/danoak</a>
+        </div>
+      </div>
+      <div class="cv-actions">
+        <button class="btn btn--primary" type="button" data-print>
+          {{ partial "icon.html" (dict "name" "doc" "size" 16) }} Print / Save as PDF
+        </button>
+        <a class="btn btn--ghost" href="mailto:{{ $cv.contact.email }}">
+          {{ partial "icon.html" (dict "name" "mail" "size" 16) }} Email
+        </a>
+      </div>
+    </header>
+
+    <dl class="cv-metrics">
+      {{- range $cv.metrics }}
+      <div class="cv-metric">
+        <dt>{{ .value }}</dt>
+        <dd>{{ .label }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+
+    <div class="cv-body">
+      <main class="cv-main">
+        <section class="cv-section">
+          <h2>Experience</h2>
+          {{- range $cv.experience }}
+          <article class="cv-role">
+            <div class="cv-role__head">
+              <div>
+                <h3>{{ .role }}</h3>
+                <p class="cv-role__company">{{ .company }} <span>· {{ .location }}</span></p>
+              </div>
+              <span class="cv-role__period">{{ .period }}</span>
+            </div>
+            {{- with .summary }}<p class="cv-role__summary">{{ . }}</p>{{ end }}
+            <ul class="cv-bullets">
+              {{- range .bullets }}
+              <li>{{ . | markdownify }}</li>
+              {{- end }}
+            </ul>
+            <div class="chips">
+              {{- range .stack }}<span class="chip">{{ . }}</span>{{ end }}
+            </div>
+          </article>
+          {{- end }}
+
+          <h3 class="cv-subhead">Earlier experience</h3>
+          <ul class="cv-earlier">
+            {{- range $cv.earlier }}
+            <li>
+              <span>{{ .role }}, {{ .company }}</span>
+              <span>{{ .period }}</span>
+            </li>
+            {{- end }}
+          </ul>
+        </section>
+      </main>
+
+      <aside class="cv-aside">
+        <section class="cv-section">
+          <h2>Skills</h2>
+          <div class="cv-skills">
+            {{- range $cv.skills }}
+            <div class="cv-skill">
+              <h3>{{ .group }}</h3>
+              <div class="chips">
+                {{- range .items }}<span class="chip">{{ . }}</span>{{ end }}
+              </div>
+            </div>
+            {{- end }}
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2>Education</h2>
+          <ul class="cv-education">
+            {{- range $cv.education }}
+            <li>
+              <strong>{{ .title }}</strong>
+              <span>{{ .org }} · {{ .period }}</span>
+            </li>
+            {{- end }}
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h2>Open source</h2>
+          <ul class="cv-links">
+            {{- range $cv.openSource }}
+            <li>
+              <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+              <p>{{ .text }}</p>
+            </li>
+            {{- end }}
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h2>Achievements</h2>
+          <ul class="cv-achievements">
+            {{- range $cv.achievements }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="cv-foot">
+      <span>Updated {{ .Lastmod.Format "January 2006" }}</span>
+      <span>References available on request</span>
+    </footer>
+  </div>
+</article>
+{{ end }}

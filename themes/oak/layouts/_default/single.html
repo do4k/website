@@ -1,0 +1,87 @@
+{{ define "main" }}
+{{- $isPost := and .IsPage (eq .Section "blog") -}}
+{{- $img := false -}}
+{{- with .Params.image }}{{ $img = $.Resources.Get . }}{{ end -}}
+<article class="article">
+  <header class="page-head">
+    <div class="wrap">
+      {{ partial "breadcrumbs.html" . }}
+      <div class="article__header">
+        <h1 class="article__title">{{ .Title }}</h1>
+        {{- if $isPost }}
+        <div class="article__meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+          <i>·</i>
+          <span>{{ .ReadingTime }} min read</span>
+          {{- with .Params.author }}<i>·</i><span>{{ . }}</span>{{ end }}
+          {{- with .Params.tags }}<i>·</i><span>{{ delimit . " / " }}</span>{{ end }}
+        </div>
+        {{- else if .Description }}
+        <p style="color:var(--muted);max-width:60ch">{{ .Description }}</p>
+        {{- end }}
+      </div>
+      {{- if $img }}
+      <figure class="article__cover">
+        <img src="{{ $img.RelPermalink }}" alt="{{ .Title }}" width="1200" height="630">
+      </figure>
+      {{- end }}
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="article__layout">
+      <div class="article__body">
+        <div class="prose">
+          {{ .Content }}
+        </div>
+
+        <footer class="article__footer">
+          <div class="chips">
+            {{- range .Params.tags }}<span class="chip">{{ . }}</span>{{ end }}
+          </div>
+          {{- if $isPost }}
+          <div class="article__share">
+            <a class="btn btn--sm btn--ghost" target="_blank" rel="noopener" href="https://bsky.app/intent/compose?text={{ .Title | urlquery }}%20{{ .Permalink | urlquery }}">
+              {{ partial "icon.html" (dict "name" "bluesky" "size" 14) }} Share
+            </a>
+            <button class="btn btn--sm btn--ghost" type="button" data-copy="{{ .Permalink }}">
+              {{ partial "icon.html" (dict "name" "copy" "size" 14) }} Copy link
+            </button>
+          </div>
+          {{- end }}
+        </footer>
+
+        {{- if $isPost }}
+        {{- $prev := .PrevInSection }}{{ $next := .NextInSection }}
+        {{- if or $prev $next }}
+        <nav class="prev-next" aria-label="More posts">
+          {{- with $prev }}
+          <a href="{{ .RelPermalink }}">
+            <small>← Previous</small>
+            <strong>{{ .Title }}</strong>
+          </a>
+          {{- else }}<span></span>{{ end }}
+          {{- with $next }}
+          <a class="next" href="{{ .RelPermalink }}">
+            <small>Next →</small>
+            <strong>{{ .Title }}</strong>
+          </a>
+          {{- else }}<span></span>{{ end }}
+        </nav>
+        {{- end }}
+        {{- end }}
+      </div>
+
+      {{- if and $isPost site.Params.article.toc (gt .WordCount 250) }}
+      <aside class="article__toc">
+        <h2>On this page</h2>
+        <details class="toc" open>
+          <summary>On this page</summary>
+          {{ .TableOfContents }}
+        </details>
+      </aside>
+      {{- end }}
+    </div>
+  </div>
+</article>
+{{ end }}

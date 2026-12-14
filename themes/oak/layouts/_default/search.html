@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description | default "Search every post by title, tag or phrase." }}</p>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top:0">
+  <div class="wrap" data-search-page>
+    <form class="search-form" action="{{ .RelPermalink }}" data-json="{{ with .OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}" role="search">
+      {{ partial "icon.html" (dict "name" "search" "size" 18) }}
+      <label class="sr-only" for="search-input">Search posts</label>
+      <input id="search-input" name="keyword" type="search" placeholder="Rust, agents, DynamoDB…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="search-results" aria-live="polite">
+      <div class="search-empty">Start typing to search…</div>
+    </div>
+  </div>
+</section>
+{{ end }}

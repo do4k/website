@@ -1,0 +1,19 @@
+{
+  "host": "danoak-desktop",
+  "distro": "CachyOS",
+  "kernel": "",
+  "desktop": "KDE Plasma · Wayland",
+  "editor": "OpenCode",
+  "editorVersion": "",
+  "project": "Open G Hub",
+  "language": "Rust",
+  "uptimeSeconds": 0,
+  "nowPlaying": null,
+  "recentGame": {
+    "name": "Path of Exile 2",
+    "source": "Steam",
+    "playedAt": null
+  },
+  "reportedAt": "2026-12-14T12:00:00Z",
+  "stale": true
+}

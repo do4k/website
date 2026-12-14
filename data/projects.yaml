@@ -1,0 +1,123 @@
+# Selected projects. `size` controls the bento grid: wide (7 cols), half (5), six (6).
+- name: "Open G Hub"
+  year: "2026"
+  status: "in progress"
+  statusKind: "build"
+  tagline: "Logitech G HUB, rebuilt for Linux"
+  size: "wide"
+  featured: true
+  url: "https://github.com/do4k/OpenGHub"
+  summary: "A native GUI for Logitech devices, the G HUB equivalent Linux never got. **Rust**, a **Rune** GPU-rendered UI, and direct hardware access with no `libhidapi`, no `libv4l`, and no C glue."
+  stack: ["Rust", "Rune", "HID++", "V4L2", "Linux"]
+  details:
+    - "Talks to peripherals over `hidraw` and webcams through V4L2, so the only runtime dependency is a Vulkan driver."
+    - "Litra Glow and Beam key lights: power, brightness, colour temperature, and presets; state is remembered in `~/.config/openghub/state.json` and re-seeded on launch."
+    - "G Pro Wireless, PRO X Superlight and Superlight 2: DPI stages, polling rate up to 8000 Hz, logo effects, and battery over HID++."
+    - "PRO X Wireless headset: battery, sidetone, per-band EQ read from the device, and hardware mic noise reduction."
+    - "Built with the help of LLMs, used as a force multiplier for protocol decoding and UI scaffolding, not as a substitute for understanding the hardware."
+    - "Rune is a GPU-rendered native UI framework, not a web view."
+
+- name: "Acorn"
+  year: "Pre-LLM"
+  status: "archived"
+  statusKind: "legacy"
+  tagline: "An Endless Online server, handwritten in C#"
+  size: "half"
+  featured: true
+  url: "https://github.com/do4k/Acorn"
+  summary: "A from-scratch **C# server emulator for Endless Online**, based on a C++ implementation. Written by hand long before LLMs could write code, then modernised into a multi-database .NET stack with a browser client."
+  stack: ["C#", ".NET", "EF Core", "TCP", "WebSocket", "Docker"]
+  details:
+    - "Reimplemented the wire protocol, world state, NPC movement, shops, inventory and quests from the original C++ server."
+    - "Dual TCP and WebSocket transports, with a browser client, REST API and .NET Aspire dashboard."
+    - "Provider-agnostic persistence: SQLite, PostgreSQL, MySQL/MariaDB and SQL Server through EF Core."
+    - "Archived, but still the project I point to when people ask what I was doing before AI wrote the boilerplate."
+
+- name: "OpenFingerReader"
+  year: "2026"
+  status: "active"
+  statusKind: "live"
+  tagline: "A Linux driver for a Windows Hello fingerprint reader"
+  size: "six"
+  featured: true
+  url: "https://github.com/do4k/OpenFingerReader"
+  summary: "A **Rust** driver and fprintd-compatible daemon for the cheap FocalTech FT9201 / FT9338W / FT9348W reader. Gives you fingerprint login, lock screen, `sudo` and polkit on Kubuntu, without patching libfprint."
+  stack: ["Rust", "USB", "fprintd", "PAM", "D-Bus"]
+  details:
+    - "Reverse-engineered the USB protocol, image matcher, template storage and fprintd D-Bus API."
+    - "Boots the sensor firmware on every open and auto-detects both 88×88 and 96×96 sensor variants."
+    - "No C/GLib build chain: pure Rust USB access plus a udev rule and a user daemon."
+    - "Health-check CLI (`ofr doctor`) makes the whole stack debuggable in one command."
+    - "Born from an apt dependency deadlock on libfprint."
+
+- name: "eolens"
+  year: "2026"
+  status: "active"
+  statusKind: "live"
+  tagline: "A lens on Endless Online's binary formats"
+  size: "six"
+  featured: true
+  url: "https://github.com/do4k/eolens"
+  summary: "A **TypeScript** CLI and **MCP server** for inspecting, decrypting and manipulating Endless Online game files (dialogs, maps, items, NPCs, spells, graphics and quests), with a token-efficient interface for AI agents."
+  stack: ["TypeScript", "Node", "MCP", "CLI"]
+  details:
+    - "Decrypts and re-encrypts `.edf` dialog files and converts maps to and from JSON with CRC32 recalculation."
+    - "Renders map previews and sprite contact sheets, so you can see what you're editing."
+    - "Exposes 16 MCP tools over stdio for agents, the same core is importable as a library."
+    - "Paired with OakTree, it turns a decade-old game's data files into something you can actually work with."
+
+- name: "ghtop"
+  year: "2026"
+  language: "Go"
+  linkLabel: "Go · TUI"
+  url: "https://github.com/do4k/ghtop"
+  summary: "A terminal UI for pinning and watching GitHub Actions runs across repos, built with Bubble Tea and the gh CLI."
+
+- name: "OakTree"
+  year: "2026"
+  language: "TypeScript"
+  linkLabel: "Electron · editor"
+  url: "https://github.com/do4k/OakTree"
+  summary: "A cross-platform visual editor for Endless Online pub files, with sprite previews, a node-based quest editor and git-backed undo."
+
+- name: "OpenWealth"
+  year: "2026"
+  language: "C#"
+  linkLabel: "C# · self-hosted"
+  url: "https://github.com/do4k/OpenWealth"
+  summary: "A self-hosted UK wealth tracker covering net worth, tax, student loans, mortgages and opt-in read-only sharing."
+
+- name: "Oaktioneer"
+  year: "2026"
+  language: "Go"
+  linkLabel: "Go · auctions"
+  url: "https://github.com/do4k/Oaktioneer"
+  summary: "A GSP auction service for sponsored restaurant campaigns, benchmarked at 0.09 ms average for 1,000 restaurants and 10 slots."
+
+- name: "gw2cli"
+  year: "2026"
+  language: "C#"
+  linkLabel: "C# · CLI"
+  url: "https://github.com/do4k/gw2cli"
+  summary: "A Guild Wars 2 command-line companion for account, characters, achievements, crafting and the trading post."
+
+- name: "BejeweledBotDotNet"
+  year: "2016"
+  language: "C#"
+  linkLabel: "C# · computer vision"
+  url: "https://github.com/do4k/BejeweledBotDotNet"
+  summary: "A self-calibrating screen-reading bot that analyses Bejeweled crystals and picks the best swap. My first taste of computer vision."
+
+- name: "ACSocial"
+  year: "2011"
+  language: "PHP"
+  linkLabel: "PHP · the beginning"
+  url: "https://github.com/do4k/ACSocial"
+  summary: "A social network for Alton College, written in PHP before I knew what a framework was. Kept for archaeology."
+
+- name: "EndlessOnlinePatcher"
+  year: "2026"
+  language: "C#"
+  linkLabel: "C# · tooling"
+  url: "https://github.com/do4k/EndlessOnlinePatcher"
+  summary: "A small updater for Endless Online clients, because shipping a patcher is part of running a server."

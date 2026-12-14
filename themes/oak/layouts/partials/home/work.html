@@ -1,0 +1,34 @@
+{{- $featured := where hugo.Data.projects "featured" true -}}
+{{- $more := where hugo.Data.projects "featured" "!=" true -}}
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="section-head__index">02</span>
+      <div>
+        <h2>Things I built because they didn't exist.</h2>
+        <p>Hardware support for Linux, a revived game server, and tools for the gap between the two. Click a title to see the code, or expand "How it works" for the short version.</p>
+      </div>
+    </div>
+
+    <div class="work-grid">
+      {{- range $featured }}
+      {{ partial "project-card.html" . }}
+      {{- end }}
+    </div>
+
+    <details class="more-work" data-reveal>
+      <summary>
+        <span>More things I've shipped · {{ len $more }} repositories</span>
+        {{ partial "icon.html" (dict "name" "chevron-down" "size" 15) }}
+      </summary>
+      <div class="more-work__list">
+        {{- range $more }}
+        <a class="more-work__item" href="{{ .url }}" target="_blank" rel="noopener">
+          <span>{{ .name }} <span style="color:var(--faint)">· {{ .summary | plainify | truncate 70 }}</span></span>
+          <span>{{ .linkLabel | default .language }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </details>
+  </div>
+</section>

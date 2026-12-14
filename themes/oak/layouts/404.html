@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="error-page">
+  <div class="wrap">
+    <div class="error-page__code">404</div>
+    <h1>This page has been garbage collected.</h1>
+    <p>The link is broken, the page moved, or it was never here. Try the command palette. It knows where everything lives.</p>
+    <div class="hero__actions" style="justify-content:center">
+      <a class="btn btn--primary" href="{{ site.Home.RelPermalink }}">Back home</a>
+      <button class="btn" type="button" data-palette-open>Open palette <span class="kbd" style="margin-left:.3rem">⌘K</span></button>
+    </div>
+  </div>
+</section>
+{{ end }}

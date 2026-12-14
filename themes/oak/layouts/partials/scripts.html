@@ -1,0 +1,37 @@
+{{- $projects := slice -}}
+{{- range hugo.Data.projects -}}
+  {{- $projects = $projects | append (dict "name" .name "tagline" .tagline "url" .url) -}}
+{{- end -}}
+{{- $tech := slice -}}
+{{- range hugo.Data.tech -}}
+  {{- $tech = $tech | append (dict "name" .name "items" .items) -}}
+{{- end -}}
+{{- $posts := slice -}}
+{{- range first 10 (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+  {{- $posts = $posts | append (dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02")) -}}
+{{- end -}}
+{{- $now := hugo.Data.now -}}
+<script type="application/json" id="site-data">
+{{- dict
+  "projects" $projects
+  "tech" $tech
+  "posts" $posts
+  "email" site.Params.social.email
+  "github" site.Params.social.github
+  "bluesky" site.Params.social.bluesky
+  "now" (dict
+    "project" (index $now "project")
+    "editor" (index $now "editor")
+    "distro" (index $now "distro")
+    "game" (index (index $now "recentGame") "name"))
+  | jsonify | safeJS -}}
+</script>
+
+{{- $main := resources.Get "js/main.js" | minify | fingerprint "sha256" }}
+<script src="{{ $main.RelPermalink }}" integrity="{{ $main.Data.Integrity }}" defer></script>
+
+{{- if .IsHome }}
+<script type="application/json" id="now-snapshot">{{ hugo.Data.now | jsonify | safeJS }}</script>
+{{- $telemetry := resources.Get "js/telemetry.js" | minify | fingerprint "sha256" }}
+<script src="{{ $telemetry.RelPermalink }}" integrity="{{ $telemetry.Data.Integrity }}" defer></script>
+{{- end }}

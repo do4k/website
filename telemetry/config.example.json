@@ -1,0 +1,20 @@
+{
+  "api": "https://danoak.dev/api/report",
+  "token": "paste-the-report-token-here",
+  "host": "desktop",
+  "editor": "",
+  "project": "",
+  "language": "",
+  "project_names": {
+    "openghub": "Open G Hub",
+    "openfingerreader": "OpenFingerReader",
+    "website": "danoak.dev"
+  },
+  "steam": {
+    "api_key": "",
+    "steam_id": ""
+  },
+  "youtube_music": {
+    "now_playing_file": "~/.config/oak-telemetry/now-playing.json"
+  }
+}

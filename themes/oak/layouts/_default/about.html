@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- $img := resources.Get "img/avatar.png" -}}
+{{- $avatar := $img.Fill "640x640 Center webp q82" -}}
+<section class="page-head">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="prose">
+        {{ .Content }}
+      </div>
+
+      <aside class="about-aside">
+        <img src="{{ $avatar.RelPermalink }}" alt="Dan Oak" width="640" height="640" loading="lazy">
+        <h2>Dan Oak</h2>
+        <p>Senior backend software engineer · UK</p>
+        <dl class="kv">
+          <div class="kv__row"><dt>Now</dt><dd>Just Eat Takeaway</dd></div>
+          <div class="kv__row"><dt>Focus</dt><dd>Backend systems</dd></div>
+          <div class="kv__row"><dt>Daily</dt><dd>C# · Rust · Go</dd></div>
+          <div class="kv__row"><dt>OS</dt><dd>CachyOS · KDE</dd></div>
+          <div class="kv__row"><dt>Editor</dt><dd>OpenCode</dd></div>
+          <div class="kv__row"><dt>Playing</dt><dd>Guild Wars 2</dd></div>
+        </dl>
+        <div class="chips" style="margin-top:1.2rem">
+          <a class="chip chip--accent" href="{{ "/cv/" | relURL }}">cv →</a>
+          <a class="chip" href="{{ "/uses/" | relURL }}">uses →</a>
+          <a class="chip" href="{{ "/blog/" | relURL }}">writing</a>
+          <a class="chip" href="{{ site.Params.social.github }}" target="_blank" rel="noopener">github ↗</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{{ end }}

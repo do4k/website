@@ -1,0 +1,233 @@
+# Live telemetry
+
+The "live from my desktop" panel on [danoak.dev](https://danoak.dev/#now) is real, but deliberately boring: a Python script reads a few facts, POSTs them to a Cloudflare Pages Function, and the static site reads them back.
+
+```
+┌────────────────┐   POST /api/report    ┌──────────────────┐   GET /api/now   ┌──────────┐
+│ report.py      │ ────────────────────► │ Pages Function   │ ◄──────────────── │ browser  │
+│ systemd timer  │  Bearer REPORT_TOKEN  │ validates → KV   │   30s edge cache  │ (fetch)  │
+└────────────────┘                       └──────────────────┘                   └──────────┘
+```
+
+If the API is unreachable, the site falls back to the build-time snapshot in `data/now.json` and labels it "cached snapshot". Nothing breaks.
+
+## What leaves the machine
+
+| Field | Example | Notes |
+| --- | --- | --- |
+| `distro`, `distroId` | CachyOS, cachyos | `/etc/os-release` |
+| `kernel` | 6.17.4-2-cachyos | `platform.release()` |
+| `desktop` | KDE Plasma · Wayland | `XDG_CURRENT_DESKTOP`, `XDG_SESSION_TYPE` |
+| `uptimeSeconds` | 18720 | `/proc/uptime` |
+| `editor`, `editorVersion` | OpenCode, 1.2.3 | detected, or set in config |
+| `project`, `language` | Open G Hub, Rust | inferred from the OpenCode process cwd and its manifest |
+| `nowPlaying` | title, artist, source | optional; `playerctl` or a JSON file |
+| `recentGame` | Path of Exile 2 | most recent `LastPlayed` in Steam's app manifests |
+| `reportedAt` | server timestamp | set by the function, not the client |
+
+**Never sent:** hostname, username, IP address, file paths, window titles, shell history, browser history, Steam credentials, or any other person's data. `host` is a static label from your config (default `"desktop"`).
+
+The read endpoint is public because the data is public by design. The write endpoint requires a bearer token stored as a Cloudflare secret.
+
+## 1. Cloudflare setup
+
+You need the Pages project that already serves the site.
+
+1. **Create a KV namespace**
+
+   Dashboard → Storage & Databases → KV → Create namespace. Call it `TELEMETRY`.
+   Using Wrangler:
+
+   ```sh
+   npx wrangler kv namespace create TELEMETRY
+   ```
+
+   Note the namespace ID.
+
+2. **Bind the namespace to the Pages project**
+
+   Pages project → Settings → Functions → KV namespace bindings → Add:
+
+   - Variable name: `TELEMETRY`
+   - KV namespace: the one you just created
+
+3. **Add the reporter secret**
+
+   Pages project → Settings → Environment variables → Add:
+
+   - `REPORT_TOKEN`: a long random value, marked **Secret**. Generate one with `openssl rand -hex 32`.
+   - `ALLOWED_ORIGIN` *(optional)*: defaults to `*` for the read-only endpoint. Set to `https://danoak.dev` if you want to lock it down.
+
+4. **Deploy**
+
+   The functions live in `functions/api/now.ts` and `functions/api/report.ts` at the repository root. Pages detects them automatically; no separate Worker is required.
+
+   Build settings:
+
+   | Setting | Value |
+   | --- | --- |
+   | Build command | `./bin/build.sh` |
+   | Build output directory | `public` |
+   | `HUGO_VERSION` (env) | `0.161.1` (optional; `build.sh` pins it) |
+
+5. **Verify**
+
+   ```sh
+   curl -i https://danoak.dev/api/now
+   # 200 {"stale":true} until the first report arrives
+   ```
+
+## 2. Install the reporter
+
+```sh
+cd telemetry
+./install.sh
+```
+
+The installer copies `report.py` to `~/.local/bin/oak-telemetry`, creates `~/.config/oak-telemetry/config.json` (mode `0600`), installs a systemd **user** service and timer, and enables the timer. It does not start a long-running daemon.
+
+Edit the config and set the token:
+
+```json
+{
+  "api": "https://danoak.dev/api/report",
+  "token": "the-value-of-REPORT_TOKEN",
+  "host": "desktop"
+}
+```
+
+Then run it once:
+
+```sh
+oak-telemetry --once --verbose
+```
+
+Check it on the site, or read it back:
+
+```sh
+curl -s https://danoak.dev/api/now | jq
+systemctl --user list-timers oak-telemetry.timer
+journalctl --user -u oak-telemetry.service -n 20
+```
+
+The timer sends a report on boot and every five minutes.
+
+### Manual use
+
+```sh
+# print the payload, send nothing
+python3 report.py --dry-run
+
+# one report to a local mock
+python3 report.py --api http://127.0.0.1:8788/api/report --token dev-token
+
+# no systemd, just a loop
+python3 report.py --loop 300
+```
+
+## 3. Steam
+
+No API key is required. The reporter reads `appmanifest_*.acf` files across your Steam libraries, picks the highest `LastPlayed`, and maps it to the game name. This works for native Steam and the Flatpak.
+
+Optionally, set `steam.api_key` and `steam.steam_id` in the config to query `GetRecentlyPlayedGames` as a fallback (useful if the game library is on another machine).
+
+## 4. YouTube Music
+
+There is no public listening-history API, so the reporter supports two local sources:
+
+1. **MPRIS via `playerctl`**: install `playerctl` and run YouTube Music in an app that exposes media metadata. The reporter accepts a player whose name or URL identifies YouTube Music. This works out of the box with **Firefox** on `music.youtube.com` (the player appears as `firefox.instance_*` and the URL contains `music.youtube.com`), and with the [Pear Desktop app](https://github.com/pear-devs/pear-desktop) (formerly YouTube Music Desktop App), which registers an MPRIS player called `YouTubeMusic`.
+   If Firefox omits the URL, the reporter also checks the active PipeWire/Pulse sink for a `media.name` containing “YouTube Music”.
+2. **A JSON file**: anything that can write `~/.config/oak-telemetry/now-playing.json` becomes a source:
+
+   ```json
+   { "title": "Song", "artist": "Artist", "album": "Album", "source": "YouTube Music" }
+   ```
+
+   The file is ignored if it has not been touched for two hours, so stale tracks disappear on their own.
+
+If neither source has a track, the site shows the most recent Steam game instead. The panel never invents a "now playing".
+
+## 5. Local development
+
+Two options.
+
+**Mock API (no Cloudflare account needed):**
+
+```sh
+python3 telemetry/devserver.py --port 8788
+```
+
+Then point Hugo at it:
+
+```sh
+HUGO_PARAMS_TELEMETRY_ENDPOINT=http://127.0.0.1:8788/api/now \
+  hugo server
+```
+
+Send a report:
+
+```sh
+python3 telemetry/report.py \
+  --api http://127.0.0.1:8788/api/report \
+  --token dev-token --verbose
+```
+
+**Real Pages Functions:**
+
+```sh
+cp telemetry/wrangler.toml.example wrangler.toml   # set the KV id
+cp telemetry/.dev.vars.example .dev.vars           # set REPORT_TOKEN
+npx wrangler pages dev public --kv TELEMETRY
+```
+
+(The site must be built into `public/` first.)
+
+## 6. Endpoint contract
+
+### `POST /api/report`
+
+- `Authorization: Bearer <REPORT_TOKEN>` required
+- `Content-Type: application/json` required
+- Body limit: 8 KiB
+- Unknown fields are dropped; strings are trimmed, control characters stripped, and lengths capped
+- `reportedAt` is assigned server-side
+- Returns `204` on success, `401` on a bad token, `422` if no usable fields
+
+```sh
+curl -X POST https://danoak.dev/api/report \
+  -H "Authorization: Bearer $REPORT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"distro":"CachyOS","editor":"OpenCode","project":"Open G Hub","language":"Rust"}'
+```
+
+### `GET /api/now`
+
+Public, read-only, cached for 30 seconds at the edge.
+
+```json
+{
+  "distro": "CachyOS",
+  "kernel": "7.3.8-1-cachyos",
+  "desktop": "KDE Plasma · Wayland",
+  "uptimeSeconds": 5635,
+  "editor": "OpenCode",
+  "project": "Open G Hub",
+  "language": "Rust",
+  "nowPlaying": null,
+  "recentGame": { "name": "Path of Exile 2", "source": "Steam", "playedAt": "…" },
+  "reportedAt": "2026-12-14T14:47:47Z",
+  "stale": false,
+  "version": 1
+}
+```
+
+`stale` becomes `true` after 20 minutes without a report. The UI then dims the live dot and shows "last seen …".
+
+## 7. Security notes
+
+- The write token is a Pages secret; it is not in this repository and never logged by the reporter.
+- Tokens are compared in constant time in the function.
+- The payload is rebuilt from an allow-list, so a compromised reporter cannot inject arbitrary HTML or oversized values into the page.
+- The read endpoint has no secrets. Treat everything it returns as public.
+- Rotate `REPORT_TOKEN` by updating the Pages secret and the local config. The old token stops working immediately.
+- To remove the reporter: `./install.sh --uninstall`.

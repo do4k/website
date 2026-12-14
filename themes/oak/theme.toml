@@ -1,0 +1,12 @@
+name = "Oak"
+license = "MIT"
+licenselink = "https://github.com/do4k/website"
+description = "A black-and-blue personal site for Dan Oak. No framework, no tracking."
+homepage = "https://danoak.dev"
+tags = ["portfolio", "blog", "dark", "terminal", "personal"]
+features = ["blog", "search", "command palette", "telemetry panel", "terminal"]
+min_version = "0.146.0"
+
+[author]
+  name = "Dan Oak"
+  homepage = "https://danoak.dev"

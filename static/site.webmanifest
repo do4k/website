@@ -1,0 +1,23 @@
+{
+  "name": "Dan Oak, Senior Backend Software Engineer",
+  "short_name": "Dan Oak",
+  "description": "Senior backend software engineer at Just Eat Takeaway. High-throughput backend systems, distributed services and open-source Linux tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04060c",
+  "theme_color": "#04060c",
+  "icons": [
+    {
+      "src": "/logo-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

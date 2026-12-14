@@ -4,3 +4,11 @@ resources/
 hugo_stats.json
 node_modules/
 .env
+
+# Local tooling
+/hugo
+/.tools/
+.dev.vars
+wrangler.toml
+*.log
+__pycache__/

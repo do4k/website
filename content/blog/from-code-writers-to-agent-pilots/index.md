@@ -9,21 +9,21 @@ bsky: "https://bsky.app/profile/danoak.dev/post/3mdlt2rsx7s2w"
 
 ## My Prediction of the Software Engineering Landscape to Come
 
-The role of a software engineer is changing before our eyes. We're witnessing a fundamental shift in how software gets built—one where the primary skill isn't writing code, but rather directing intelligent agents that write code for us.
+The role of a software engineer is changing before our eyes. We're witnessing a fundamental shift in how software gets built, one where the primary skill isn't writing code, but rather directing intelligent agents that write code for us.
 
 This isn't some distant future. It's happening now. And it's reshaping what it means to be a software engineer.
 
 ## The Rise of Spec-Driven Development
 
-Traditional software development has followed a familiar pattern: product requirements are translated into technical specifications, which engineers then translate into code. This two-step translation process—from business need to technical spec, then from spec to implementation—has been the core of our profession.
+Traditional software development has followed a familiar pattern: product requirements are translated into technical specifications, which engineers then translate into code. This two-step translation process, from business need to technical spec, then from spec to implementation, has been the core of our profession.
 
 But what if we could collapse that second step?
 
-**Spec-driven development** is emerging as the new paradigm. In this model, engineers craft detailed technical specifications—project briefs that include architecture decisions, data models, API contracts, and test parameters—and then prompt AI agents to implement them.
+**Spec-driven development** is emerging as the new paradigm. In this model, engineers craft detailed technical specifications (project briefs that include architecture decisions, data models, API contracts, and test parameters) and then prompt AI agents to implement them.
 
 The specification becomes the primary artifact. The code becomes the output.
 
-This isn't about removing humans from the loop. It's about elevating where humans add value—from the mechanical act of typing code to the strategic work of designing systems and ensuring quality.
+This isn't about removing humans from the loop. It's about elevating where humans add value, from the mechanical act of typing code to the strategic work of designing systems and ensuring quality.
 
 ## Configuring Agents for Your Project
 
@@ -125,11 +125,11 @@ Agents are powerful, but they're not infallible. A Pilot's job is to:
 - Redirect the agent when it takes the wrong approach
 - Refine prompts based on agent output quality
 
-This is active work—more akin to conducting an orchestra than writing sheet music yourself. You're orchestrating the development, ensuring harmony between components, and maintaining the overall vision.
+This is active work, more akin to conducting an orchestra than writing sheet music yourself. You're orchestrating the development, ensuring harmony between components, and maintaining the overall vision.
 
 ### 3. Defining Test Parameters and Quality Gates
 
-In the spec-driven model, tests aren't written after implementation—they're specified before it.
+In the spec-driven model, tests aren't written after implementation, they're specified before it.
 
 An Agent Pilot defines:
 
@@ -171,11 +171,11 @@ Teams will need more Product Owners to:
 
 The quality of product specifications directly determines the quality of agent output. A vague requirement like "make it better" produces vague results. A precise requirement like "reduce checkout flow from 5 steps to 3 by combining shipping and payment screens" produces precise results.
 
-This means Product Owners will need to be more technical—not writing code, but understanding system constraints, data models, and API contracts well enough to write implementable specifications.
+This means Product Owners will need to be more technical, not writing code, but understanding system constraints, data models, and API contracts well enough to write implementable specifications.
 
 ### Software Architects at Scale
 
-While individual engineers become Pilots, the role of **Software Architect** doesn't disappear—it expands.
+While individual engineers become Pilots, the role of **Software Architect** doesn't disappear, it expands.
 
 Architects will work at a higher level of abstraction:
 
@@ -186,7 +186,7 @@ Architects will work at a higher level of abstraction:
 
 In a world where code output increases 10x, architectural decisions matter 10x more. A poor architectural choice gets implemented across hundreds of components before anyone notices.
 
-The Architect's job becomes defining the guard rails—the patterns, principles, and constraints that keep rapid agent-driven development from creating an unmaintainable mess.
+The Architect's job becomes defining the guard rails, the patterns, principles, and constraints that keep rapid agent-driven development from creating an unmaintainable mess.
 
 ## The Skills That Matter Now
 
@@ -237,7 +237,7 @@ But consider this: every previous generation of engineers faced similar transiti
 
 Each time, the answer was the same: **engineers moved up the abstraction ladder**. We stopped worrying about memory addresses and started thinking about data structures. We stopped worrying about memory management and started thinking about system architecture.
 
-Now we're moving up again—from writing code to designing systems that generate code.
+Now we're moving up again, from writing code to designing systems that generate code.
 
 The fundamental skill of an engineer isn't typing. It's **problem-solving, system-thinking, and translating human needs into technical solutions**. Those skills aren't going away. They're just being applied at a higher level.
 
@@ -266,7 +266,7 @@ If you want to prepare for this shift:
 
 5. **Create an `AGENTS.md` for your project**: Define your standards explicitly. Make them agent-readable.
 
-The role of software engineer isn't disappearing—it's evolving. Those who evolve with it will find themselves more productive, more impactful, and more valuable than ever.
+The role of software engineer isn't disappearing, it's evolving. Those who evolve with it will find themselves more productive, more impactful, and more valuable than ever.
 
 Welcome to the age of the Agent Pilot. The code still needs to be written. You're just no longer the one typing it.
 

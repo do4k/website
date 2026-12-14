@@ -17,6 +17,10 @@ noClasses = false
 codeFences = true
 guessSyntax = true
 lineNoStart = 1
-lineNos = true
-lineNumbersInTable = true
+lineNos = false
+lineNumbersInTable = false
 tabWidth = 4
+
+[goldmark.parser.attribute]
+block = true
+title = true

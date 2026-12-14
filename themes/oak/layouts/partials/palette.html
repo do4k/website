@@ -1,0 +1,10 @@
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <div class="palette__panel">
+    <div class="palette__search">
+      {{ partial "icon.html" (dict "name" "search" "size" 18) }}
+      <input class="palette__input" type="text" placeholder="Search pages, posts, actions…" autocomplete="off" spellcheck="false" aria-label="Search">
+      <span class="palette__esc">ESC</span>
+    </div>
+    <div class="palette__list" role="menu" aria-label="Results"></div>
+  </div>
+</dialog>

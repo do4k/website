@@ -1,10 +1,20 @@
 baseURL = "https://danoak.dev/"
 locale = "en-gb"
-title = "Dan Oak - Software Engineer"
-theme = "stack"
+title = "Dan Oak, Senior Backend Software Engineer"
+theme = "oak"
 
 defaultContentLanguage = "en"
 hasCJKLanguage = false
+enableRobotsTXT = true
 
 [pagination]
-pagerSize = 5
+pagerSize = 8
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+section = ["HTML", "RSS"]
+
+[outputFormats.JSON]
+mediaType = "application/json"
+baseName = "index"
+isPlainText = true

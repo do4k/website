@@ -1,0 +1,25 @@
+{{- $posts := first 3 (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+<section class="section" id="writing">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="section-head__index">06</span>
+      <div>
+        <h2>Notes from the trenches.</h2>
+        <p>Architecture write-ups, conference notes, and the occasional rant about tokens, agents and maintaining software for a decade.</p>
+      </div>
+    </div>
+
+    <div class="writing-grid">
+      {{- range $posts }}
+      {{ partial "post-card.html" . }}
+      {{- end }}
+    </div>
+
+    <div class="writing-more" data-reveal>
+      <a class="btn" href="{{ "/blog/" | relURL }}">
+        All {{ len (where site.RegularPages "Section" "blog") }} posts
+        {{ partial "icon.html" (dict "name" "arrow-right" "size" 16) }}
+      </a>
+    </div>
+  </div>
+</section>

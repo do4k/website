@@ -1,0 +1,68 @@
+{{- $now := hugo.Data.now -}}
+<section class="section section--tight" id="now">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="section-head__index">04</span>
+      <div>
+        <h2>This page knows what I'm doing.</h2>
+        <p>A small reporter runs on my desktop, posts a token-protected snapshot to Cloudflare, and the site reads it back. It's a portfolio that's actually alive, and a decent excuse to build a telemetry pipeline.</p>
+      </div>
+    </div>
+
+    <div class="now-panel is-loading" data-telemetry data-refresh="{{ site.Params.telemetry.refreshSeconds | default 60 }}" data-fallback="/now.json" data-reveal>
+      <div class="now-panel__head">
+        <span class="now-panel__title">
+          <span class="live-dot" aria-hidden="true"></span>
+          telemetry / desktop-01
+        </span>
+        <span class="now-panel__stamp" data-now-stamp>connecting…</span>
+      </div>
+
+      <div class="now-grid">
+        <div class="now-tile" data-now="distro">
+          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "monitor" "size" 13) }} operating system</div>
+          <div class="now-tile__value">{{ $now.distro | default "waiting" }}</div>
+          <div class="now-tile__meta">{{ $now.desktop | default "waiting for the reporter" }}</div>
+        </div>
+
+        <div class="now-tile" data-now="uptime">
+          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "clock" "size" 13) }} uptime</div>
+          <div class="now-tile__value">waiting</div>
+          <div class="now-tile__meta">since last boot</div>
+        </div>
+
+        <div class="now-tile" data-now="editor">
+          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "terminal" "size" 13) }} in the editor</div>
+          <div class="now-tile__value">{{ $now.editor | default "OpenCode" }}</div>
+          <div class="now-tile__meta">{{ $now.project | default "building something" }}{{ with $now.language }} · {{ . }}{{ end }}</div>
+        </div>
+
+        <div class="now-tile" data-now="playing">
+          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} <span data-now-label="playing">last played</span></div>
+          <div class="now-tile__value">{{ with $now.recentGame }}{{ .name | default "waiting" }}{{ else }}waiting{{ end }}</div>
+          <div class="now-tile__meta">waiting for a report</div>
+        </div>
+      </div>
+
+      <div class="now-panel__foot">
+        <div class="flow" aria-label="Telemetry architecture">
+          <span>reporter</span><b>→</b><span>POST /api/report</span><b>→</b><span>KV</span><b>→</b><span>GET /api/now</span><b>→</b><span>you</span>
+        </div>
+        <span class="now-panel__note">Token-protected · no IPs stored · no page analytics</span>
+      </div>
+    </div>
+
+    <div class="capabilities" style="margin-top:1rem">
+      <div class="capability" data-reveal>
+        <div class="capability__icon">{{ partial "icon.html" (dict "name" "shield" "size" 20) }}</div>
+        <h3>What leaves the machine</h3>
+        <p>Distro, kernel, desktop, uptime, editor and an optional now-playing track. No window titles, no shell history, no files, no IP addresses. The token is a Cloudflare secret.</p>
+      </div>
+      <div class="capability" data-reveal style="--delay:80ms">
+        <div class="capability__icon">{{ partial "icon.html" (dict "name" "code" "size" 20) }}</div>
+        <h3>How it's wired</h3>
+        <p>A dependency-free Python reporter runs as a systemd user timer. It posts JSON to a Pages Function, which validates and stores it in Cloudflare KV. The page polls a cached read-only endpoint.</p>
+      </div>
+    </div>
+  </div>
+</section>

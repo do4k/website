@@ -1,0 +1,138 @@
+name: Dan Oak
+role: Senior Backend Software Engineer
+location: Bristol, United Kingdom
+summary: "Senior backend software engineer specialising in high-throughput, distributed systems. I lead platform consolidation, improve engineering efficiency, and ship critical services on cloud infrastructure. Currently at Just Eat Takeaway.com."
+
+contact:
+  email: hello@danoak.dev
+  website: https://danoak.dev
+  github: https://github.com/do4k
+  linkedin: https://www.linkedin.com/in/danoak/
+
+metrics:
+  - value: "10M+"
+    label: requests per day
+  - value: "<200ms"
+    label: platform SLA
+  - value: "100k"
+    label: payments per day
+  - value: "10x"
+    label: p99 latency improvement
+
+experience:
+  - company: Just Eat Takeaway.com
+    role: Senior Software Engineer, Backend
+    period: Mar 2025 to Present
+    location: Bristol, UK
+    summary: "Backend systems for sponsored listings and retail media. I lead the consolidation of two ad platforms into Unified TopRank, a platform handling 10M+ requests a day on sub-200ms SLAs."
+    bullets:
+      - "Lead the consolidation of the Takeaway.com and Just Eat ad platforms into Unified TopRank, scoping work for four engineers and two contractors."
+      - "Designed the DynamoDB sharding change that unblocked the Germany go-live, then redesigned the sort key to cut p99 latency by 10x."
+      - "Started the SDK that wraps a third-party auction platform, now consumed by three teams."
+      - "Reduced 16 GitHub Actions workflows to one, simplifying releases and CI/CD."
+      - "Pioneered the use of AI agents (OpenCode and Claude) for engineering work, building agent skills and CLIs."
+      - "Run tech clinics, review API specs and lead domain initiatives on code quality and test coverage."
+    stack: ["C#", ".NET 10", "AWS EKS", "Kafka", "DynamoDB", "Kubernetes"]
+
+  - company: ClearBank
+    role: Senior Software Engineer, Backend
+    period: Aug 2022 to Mar 2025
+    location: Bristol, UK
+    summary: "Backend services for Faster Payments, regulatory reporting and cloud deployments at a clearing bank."
+    bullets:
+      - "Worked in Faster Payments, handling around 100,000 outbound payments per day."
+      - "Automated regulatory reporting, including the FSCS report generated within the mandated 24-hour window."
+      - "Managed deployments with Terraform and Kubernetes, including monitoring, alerting and dashboards on the live platform."
+      - "Established the associates guild for mentoring graduates and raising C# standards."
+    stack: [".NET", "Azure Service Bus", "Terraform", "Kubernetes"]
+
+  - company: OVO Energy
+    role: Software Engineer
+    period: Jul 2021 to Aug 2022
+    location: Bristol, UK
+    summary: "Backend services for smart meter booking and a large customer migration."
+    bullets:
+      - "Maintained Scala microservices supporting smart meter booking, with a focus on functional programming."
+      - "Built OVO's first AWS Lambda proof of concept in Scala, enabling one-click acceptance emails and higher smart meter engagement."
+      - "Built .NET tooling for the migration of approximately 3.5 million customers from SSE to OVO."
+    stack: ["Scala", ".NET", "AWS Lambda"]
+
+  - company: Bud Systems Ltd
+    role: Software Engineer
+    period: Oct 2020 to May 2021
+    location: Bristol, UK
+    summary: "Automated learner records for training providers."
+    bullets:
+      - "Consumed data from multiple services to automate individualised learner records, letting training providers submit records and claim funding for students."
+    stack: [".NET", "SQL"]
+
+earlier:
+  - company: Anana Ltd
+    role: Software Engineer
+    period: May 2020 to Oct 2020
+  - company: WPC Software
+    role: Software Engineer
+    period: Jun 2018 to May 2020
+  - company: Original Software
+    role: Apprentice Software Engineer
+    period: Nov 2012 to Jul 2013
+  - company: SD Hardware
+    role: Intern Website Administrator
+    period: Jul 2017 to Sep 2017
+  - company: Plymouth University
+    role: School of Computing PALs Leader
+    period: Sep 2016 to May 2018
+
+skills:
+  - group: Backend
+    items: ["Distributed systems", "Microservices", "REST APIs", "Event-driven architecture", "High-throughput services"]
+  - group: Languages
+    items: ["C#", "Go", "Rust", "TypeScript", "JavaScript", "Scala", "SQL"]
+  - group: Frameworks
+    items: [".NET 10", "ASP.NET Core", "Minimal APIs", "Entity Framework Core"]
+  - group: Cloud & DevOps
+    items: ["AWS", "Azure", "Kubernetes", "Terraform", "GitHub Actions", "CI/CD"]
+  - group: Data & messaging
+    items: ["Kafka", "Azure Service Bus", "DynamoDB", "PostgreSQL", "SQL Server"]
+  - group: Practices
+    items: ["Platform consolidation", "Performance", "Observability", "Mentoring", "Technical writing", "AI-assisted development"]
+
+education:
+  - title: "BSc Computer Science with Foundation, 2:1"
+    org: University of Plymouth
+    period: 2014 to 2018
+  - title: "Microsoft Exam 70-480: Programming in HTML5 with JavaScript and CSS3"
+    org: Microsoft
+    period: Dec 2018
+  - title: Alton College
+    org: Alton
+    period: 2010 to 2012
+  - title: Amery Hill School
+    org: Alton
+    period: 2005 to 2010
+
+openSource:
+  - name: Open G Hub
+    text: "A native Rust replacement for Logitech G HUB on Linux, with a Rune GPU-rendered UI and direct HID++ access."
+    url: https://github.com/do4k/OpenGHub
+  - name: Acorn
+    text: "A from-scratch C# Endless Online server emulator, handwritten before modern AI code generation."
+    url: https://github.com/do4k/Acorn
+  - name: OpenFingerReader
+    text: "A Rust driver and fprintd-compatible daemon for the FocalTech fingerprint reader."
+    url: https://github.com/do4k/OpenFingerReader
+  - name: eolens
+    text: "A TypeScript CLI and MCP server for Endless Online game files."
+    url: https://github.com/do4k/eolens
+  - name: EndlessClient
+    text: "An open-source C# client for Endless Online, with ongoing contributions."
+    url: https://github.com/do4k/EndlessClient
+  - name: FluentValidation
+    text: "Contributed the .WithMessageArgument test extension."
+    url: https://github.com/FluentValidation/FluentValidation
+
+achievements:
+  - "Winner, Blockchain Hackathon, London, 2016, representing the University of Plymouth."
+  - "'Most Loved Feature' developer, 2020 Missing People conference, for a duplicate task detector using Levenshtein distance."
+  - "STEM Ambassador for Devon and Cornwall, 2016 to 2018."
+  - "Go4Set engineering challenge mentor, Devonport High School for Boys, 2017."

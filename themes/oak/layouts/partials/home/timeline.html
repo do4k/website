@@ -1,0 +1,26 @@
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="section-head__index">05</span>
+      <div>
+        <h2>A track record in production.</h2>
+        <p>From payments rails to sponsored listings. The through-line is wanting to know how the layer underneath works.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      {{- range $i, $item := hugo.Data.timeline }}
+      <div class="timeline__item" data-reveal style="--delay:{{ mul $i 70 }}ms">
+        <div class="timeline__when">{{ $item.when }}</div>
+        <div class="timeline__body">
+          <h3>{{ $item.title }} <span>· {{ $item.org }}</span></h3>
+          <p>{{ $item.text }}</p>
+          <div class="chips">
+            {{- range $item.chips }}<span class="chip">{{ . }}</span>{{ end }}
+          </div>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

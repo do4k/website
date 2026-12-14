@@ -1,0 +1,11 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ site.Home.RelPermalink }}">home</a>
+  {{- if and .CurrentSection (ne .CurrentSection site.Home) }}
+  <span>/</span>
+  <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title | lower }}</a>
+  {{- end }}
+  {{- if and (ne .Kind "section") (ne .Kind "home") }}
+  <span>/</span>
+  <span style="opacity:1;color:var(--muted)">{{ .Title | lower | truncate 48 }}</span>
+  {{- end }}
+</nav>

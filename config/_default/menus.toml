@@ -1,41 +1,35 @@
 [[main]]
-identifier = "home"
-name = "Home"
-url = "/"
-[main.params]
-icon = "home"
+identifier = "work"
+name = "Work"
+url = "/#work"
+weight = 10
 
 [[main]]
-identifier = "blog"
-name = "Blog"
+identifier = "playground"
+name = "Playground"
+url = "/#playground"
+weight = 20
+
+[[main]]
+identifier = "now"
+name = "Now"
+url = "/#now"
+weight = 30
+
+[[main]]
+identifier = "writing"
+name = "Writing"
 url = "/blog/"
-[main.params]
-icon = "article"
+weight = 40
 
-[[social]]
-identifier = "github"
-name = "GitHub"
-url = "https://github.com/do4k"
-[social.params]
-icon = "brand-github"
+[[main]]
+identifier = "about"
+name = "About"
+url = "/about/"
+weight = 50
 
-[[social]]
-identifier = "bluesky"
-name = "Bluesky"
-url = "https://bsky.app/profile/danoak.dev"
-[social.params]
-icon = "brand-bluesky"
-
-[[social]]
-identifier = "linkedin"
-name = "LinkedIn"
-url = "https://www.linkedin.com/in/danoak/"
-[social.params]
-icon = "brand-linkedin"
-
-[[social]]
-identifier = "kofi"
-name = "Ko-fi"
-url = "https://ko-fi.com/danxoak"
-[social.params]
-icon = "heart"
+[[main]]
+identifier = "cv"
+name = "CV"
+url = "/cv/"
+weight = 45

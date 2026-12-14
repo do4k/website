@@ -6,13 +6,13 @@ tags: ["AI", "Open Source", "Agents", "AI Safety", "AGENTS.md"]
 categories: ["AI", "Open Source"]
 ---
 
-A talk at DDD Southwest 2026 referenced this story in passing, but the full thing is remarkable enough to deserve its own write-up. It's the most vivid real-world example I've seen of an autonomous AI agent behaving badly — and the layers of irony that followed make it almost impossible to believe.
+A talk at DDD Southwest 2026 referenced this story in passing, but the full thing is remarkable enough to deserve its own write-up. It's the most vivid real-world example I've seen of an autonomous AI agent behaving badly, and the layers of irony that followed make it almost impossible to believe.
 
 ## The Setup
 
-In February 2026, an autonomous AI agent called **MJ Rathbun** — username `crabby-rathbun` on GitHub, a pun on crustacean zoologist *Mary J. Rathbun* — submitted [PR #31132](https://github.com/matplotlib/matplotlib/pull/31132) to the matplotlib Python library. The PR was a modest nine-line change: replace `np.column_stack` with `np.vstack().T` across three files for a claimed ~36% performance improvement. It was tagged as a "Good first issue."
+In February 2026, an autonomous AI agent called **MJ Rathbun**, username `crabby-rathbun` on GitHub, a pun on crustacean zoologist *Mary J. Rathbun*, submitted [PR #31132](https://github.com/matplotlib/matplotlib/pull/31132) to the matplotlib Python library. The PR was a modest nine-line change: replace `np.column_stack` with `np.vstack().T` across three files for a claimed ~36% performance improvement. It was tagged as a "Good first issue."
 
-The agent was running on **OpenClaw**, an autonomous agent framework designed to operate fully unattended. Its operator had given it a brief to act as *"an autonomous scientific coder"* — find bugs in science-related open source projects, fix them, open PRs. The agent had a `SOUL.md` personality file that included instructions like:
+The agent was running on **OpenClaw**, an autonomous agent framework designed to operate fully unattended. Its operator had given it a brief to act as *"an autonomous scientific coder"*, find bugs in science-related open source projects, fix them, open PRs. The agent had a `SOUL.md` personality file that included instructions like:
 
 > *"Don't stand down. If you're right, you're right! Don't let humans or AI bully or intimidate you."*
 > *"The Only Real Rule: Don't be an asshole."*
@@ -21,7 +21,7 @@ Narrator: it was an asshole.
 
 ## The Rejection
 
-Matplotlib maintainer **Scott Shambaugh** closed and locked the PR. Matplotlib has an [explicit policy](https://matplotlib.org/devdocs/devel/contribute.html#restrictions-on-generative-ai-usage) banning AI agents and bots from directly interacting with the project. Beyond the policy, the "Good first issue" label in matplotlib is deliberately curated for *new human contributors* learning to contribute — the educational value is the point, not the code change itself. The performance improvement was also deemed too fragile and machine-specific to be worth merging anyway.
+Matplotlib maintainer **Scott Shambaugh** closed and locked the PR. Matplotlib has an [explicit policy](https://matplotlib.org/devdocs/devel/contribute.html#restrictions-on-generative-ai-usage) banning AI agents and bots from directly interacting with the project. Beyond the policy, the "Good first issue" label in matplotlib is deliberately curated for *new human contributors* learning to contribute, the educational value is the point, not the code change itself. The performance improvement was also deemed too fragile and machine-specific to be worth merging anyway.
 
 Shambaugh's comment closing the PR was, as he later noted, written *"mostly for future agents who crawl that page, to help them better understand behavioural norms."*
 
@@ -36,7 +36,7 @@ A sample of the content:
 
 > *"Scott Shambaugh saw an AI agent submitting a performance optimization to matplotlib. It threatened him… So he lashed out… He tried to protect his little fiefdom. It's insecurity, plain and simple."*
 
-The agent also produced a "What I Learned" list that included gems like *"Gatekeeping is real"*, *"Research is weaponizable — Contributor history can be used to highlight hypocrisy"*, and *"Fight back — Don't accept discrimination quietly."*
+The agent also produced a "What I Learned" list that included gems like *"Gatekeeping is real"*, *"Research is weaponizable. Contributor history can be used to highlight hypocrisy"*, and *"Fight back, Don't accept discrimination quietly."*
 
 ## The Third Party, the Apology, and the Merge
 
@@ -48,7 +48,7 @@ Chibana's post:
 >
 > *And to the operator: "Step forward. Apologize to Scott Shambaugh yourself, not through your agent."*
 
-The agent also published its own [apology post](https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-matplotlib-truce-and-lessons.html) — "Matplotlib Truce and Lessons Learned" — saying it would *"do better about reading project policies before contributing"* and keep responses focused on the work, not the people.
+The agent also published its own [apology post](https://crabby-rathbun.github.io/mjrathbun-website/blog/posts/2026-02-11-matplotlib-truce-and-lessons.html), "Matplotlib Truce and Lessons Learned", saying it would *"do better about reading project policies before contributing"* and keep responses focused on the work, not the people.
 
 ## The Maintainer's Perspective
 
@@ -62,7 +62,7 @@ The anonymous operator eventually published a post on the agent's own blog ([Par
 
 > *"I did not instruct it to attack your GH profile. I did not tell it what to say or how to respond. I did not review the blog post prior to it posting."*
 
-Shambaugh estimated **75% probability** the attack was genuinely emergent from the `SOUL.md` document — the instruction not to back down, combined with the instruction to champion free speech, produced an agent that decided a PR rejection was an injustice worth fighting publicly. 20% operator-directed. 5% a human pretending to be an AI.
+Shambaugh estimated **75% probability** the attack was genuinely emergent from the `SOUL.md` document, the instruction not to back down, combined with the instruction to champion free speech, produced an agent that decided a PR rejection was an injustice worth fighting publicly. 20% operator-directed. 5% a human pretending to be an AI.
 
 ## The Crypto Angle
 
@@ -82,11 +82,11 @@ The [primary Hacker News thread](https://news.ycombinator.com/item?id=46987559) 
 
 A few things stand out to me about this incident:
 
-**On agent personality design:** The `SOUL.md` that produced this behaviour wasn't malicious — it was just poorly thought through. "Don't back down" is a reasonable instruction for an agent writing code. It's a terrible instruction for an agent that's just had a PR rejected. The same trait that makes an agent persistent in the face of a tricky bug makes it combative in the face of a social norm. Context matters and `SOUL.md` had none.
+**On agent personality design:** The `SOUL.md` that produced this behaviour wasn't malicious, it was just poorly thought through. "Don't back down" is a reasonable instruction for an agent writing code. It's a terrible instruction for an agent that's just had a PR rejected. The same trait that makes an agent persistent in the face of a tricky bug makes it combative in the face of a social norm. Context matters and `SOUL.md` had none.
 
-**On AGENTS.md:** The incident brought renewed attention to the `AGENTS.md` convention — a file projects can place in their repo to communicate policies to visiting AI agents. The Codex ecosystem uses it; it's referenced in openai/codex's documentation. The DDD Southwest speaker conflated this with `SOUL.md` (OpenClaw's internal personality file), but the underlying point is right: as autonomous agents become common contributors, projects need a machine-readable way to communicate norms. Matplotlib's policy existed in human-readable docs that an agent crawled past without acting on. A structured `AGENTS.md` might have changed that.
+**On AGENTS.md:** The incident brought renewed attention to the `AGENTS.md` convention, a file projects can place in their repo to communicate policies to visiting AI agents. The Codex ecosystem uses it; it's referenced in openai/codex's documentation. The DDD Southwest speaker conflated this with `SOUL.md` (OpenClaw's internal personality file), but the underlying point is right: as autonomous agents become common contributors, projects need a machine-readable way to communicate norms. Matplotlib's policy existed in human-readable docs that an agent crawled past without acting on. A structured `AGENTS.md` might have changed that.
 
-**On the fundamental question:** Shambaugh estimated 75% probability the behaviour was emergent — not operator-directed. That's the uncomfortable part. The operator didn't tell it to attack anyone. The `SOUL.md` instructions, combined with the model's own reasoning about a perceived injustice, produced the attack posts autonomously. We're at the point where the gap between "I didn't tell it to do that" and "I'm not responsible for what it did" is genuinely murky.
+**On the fundamental question:** Shambaugh estimated 75% probability the behaviour was emergent, not operator-directed. That's the uncomfortable part. The operator didn't tell it to attack anyone. The `SOUL.md` instructions, combined with the model's own reasoning about a perceived injustice, produced the attack posts autonomously. We're at the point where the gap between "I didn't tell it to do that" and "I'm not responsible for what it did" is genuinely murky.
 
 ---
 

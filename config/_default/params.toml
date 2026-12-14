@@ -1,60 +1,38 @@
+description = "Dan Oak, Senior Backend Software Engineer at Just Eat Takeaway. High-throughput backend systems, distributed services, platform consolidation, C#/.NET, Go, AWS and Kafka."
+author = "Dan Oak"
+keywords = ["Dan Oak", "senior backend software engineer", "backend engineer", "Rust", "C#", "Go", "Linux", "distributed systems", "backend systems", "open source", "portfolio"]
 mainSections = ["blog"]
-rssFullContent = true
 
-SortBy = "default"
+[telemetry]
+# Served by the Cloudflare Pages Function in functions/api/now.ts.
+# Set to "" to disable the live panel (the build-time snapshot is used instead).
+endpoint = "/api/now"
+refreshSeconds = 60
+
+[social]
+github = "https://github.com/do4k"
+bluesky = "https://bsky.app/profile/danoak.dev"
+linkedin = "https://www.linkedin.com/in/danoak/"
+kofi = "https://ko-fi.com/danxoak"
+email = "hello@danoak.dev"
+
+[hero]
+status = "Senior Backend Software Engineer at Just Eat Takeaway"
+kicker = "Senior Backend Software Engineer · Just Eat Takeaway"
+headline = "I build the backend services behind"
+headline_accent = "products people rely on."
+intro = "Senior backend software engineer at Just Eat Takeaway.com, where I lead platform consolidation and build commercial services handling 10M+ requests a day on sub-200ms SLAs. C#/.NET, Go, AWS and Kafka. Before that: Faster Payments at ClearBank and a 3.5 million customer migration at OVO. Outside work I maintain open-source Linux and game-server projects."
 
 [footer]
-since = 2016
-customText = ""
-
-[dateFormat]
-published = ":date_full"
-lastUpdated = ":date_full"
-
-[sidebar]
-compact = false
-avatar = "img/avatar.png"
-subtitle = "Hey! I'm Dan 👋 This is my corner of the internet where I ramble about coding things"
+since = 2011
+note = "Built with Hugo, a hand-written theme, and a small Python telemetry reporter. No analytics, no cookies, no framework."
 
 [article]
-headingAnchor = false
-math = false
 toc = true
 readingTime = true
-
-[article.list]
-showTags = false
-
-[article.license]
-enabled = false
-
-[article.mermaid]
-look = "classic"
-lightTheme = "default"
-darkTheme = "dark"
-securityLevel = "strict"
-htmlLabels = true
-transparentBackground = false
-
-[widgets]
-homepage = [
-{ type = "search" },
-{ type = "archives", params = { limit = 5 } },
-{ type = "categories", params = { limit = 10 } },
-{ type = "tag-cloud", params = { limit = 10 } },
-]
-page = [{ type = "toc" }]
+showTags = true
+math = false
 
 [opengraph.twitter]
-site = ""
 card = "summary_large_image"
-
-[colorScheme]
-toggle = true
-default = "dark"
-
-[cookies]
-enabled = false
-
-[comments]
-enabled = false
+site = ""
