@@ -39,22 +39,23 @@
         <section class="cv-section">
           <h2>Experience</h2>
           {{- range $cv.experience }}
+          {{- $job := . }}
           <article class="cv-role">
             <div class="cv-role__head">
               <div>
-                <h3>{{ .role }}</h3>
-                <p class="cv-role__company">{{ .company }} <span>· {{ .location }}</span></p>
+                <h3>{{ $job.role }}</h3>
+                <p class="cv-role__company">{{ with $job.url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $job.company }}</a>{{ else }}{{ $job.company }}{{ end }} <span>· {{ $job.location }}</span></p>
               </div>
-              <span class="cv-role__period">{{ .period }}</span>
+              <span class="cv-role__period">{{ $job.period }}</span>
             </div>
-            {{- with .summary }}<p class="cv-role__summary">{{ . }}</p>{{ end }}
+            {{- with $job.summary }}<p class="cv-role__summary">{{ . }}</p>{{ end }}
             <ul class="cv-bullets">
-              {{- range .bullets }}
+              {{- range $job.bullets }}
               <li>{{ . | markdownify }}</li>
               {{- end }}
             </ul>
             <div class="chips">
-              {{- range .stack }}<span class="chip">{{ . }}</span>{{ end }}
+              {{- range $job.stack }}<span class="chip">{{ . }}</span>{{ end }}
             </div>
           </article>
           {{- end }}

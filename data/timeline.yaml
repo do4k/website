@@ -2,6 +2,8 @@
   title: "Senior Software Engineer, Backend"
   org: "Just Eat Takeaway.com"
   current: true
+  url: "https://www.justeattakeaway.com/"
+  linkText: "justeattakeaway.com"
   text: "Backend systems for sponsored listings and retail media. I lead the consolidation of the Takeaway.com and Just Eat ad platforms into Unified TopRank, a platform handling 10M+ requests a day on sub-200ms SLAs."
   chips: ["C#", ".NET 10", "AWS", "Kafka", "DynamoDB"]
 
@@ -9,6 +11,8 @@
   title: "Senior Software Engineer, Backend"
   org: "ClearBank"
   current: false
+  url: "https://clear.bank/"
+  linkText: "clear.bank"
   text: "Faster Payments, handling around 100,000 outbound payments a day. Automated regulatory reporting, ran Terraform and Kubernetes deployments, and started the associates guild for graduates."
   chips: [".NET", "Terraform", "Kubernetes", "Payments"]
 
@@ -16,6 +20,8 @@
   title: "Software Engineer"
   org: "OVO Energy"
   current: false
+  url: "https://www.ovoenergy.com/"
+  linkText: "ovoenergy.com"
   text: "Scala microservices for smart meter booking, OVO's first AWS Lambda proof of concept, and .NET tooling for a 3.5 million customer migration."
   chips: ["Scala", "AWS Lambda", ".NET"]
 
@@ -23,6 +29,8 @@
   title: "Software Engineer"
   org: "Bud Systems"
   current: false
+  url: "https://bud.co.uk"
+  linkText: "bud.co.uk"
   text: "Maintained the systems that build the Individual Learner Record (ILR), assembling data from multiple services into one XML document for submission to the government."
   chips: ["C#", ".NET", "XML", "SQL"]
 
@@ -30,8 +38,10 @@
   title: "Software Engineer"
   org: "WPC Software"
   current: false
-  text: "Worked on COMPACT, the Missing People case management software, in VB.NET and jQuery."
-  chips: ["VB.NET", "jQuery"]
+  text: "Worked on COMPACT, the Missing People case management software, in a two-person team with a senior developer. Built features in VB.NET, WebForms, jQuery and SQL Server, performed remote upgrades for police forces around the UK, and built the Levenshtein-distance duplicate task detector that won 'Most Loved Feature' at the 2020 Missing People conference."
+  url: "https://www.wpcsoft.com/compact"
+  linkText: "wpcsoft.com/compact"
+  chips: ["VB.NET", "WebForms", "jQuery", "SQL Server"]
 
 - when: "2014 to 2018"
   title: "BSc Computer Science"

@@ -3076,6 +3076,14 @@ ol {
   color: var(--blue-soft);
 }
 
+.cv-role__company a {
+  color: inherit;
+}
+
+.cv-role__company a:hover {
+  text-decoration: underline;
+}
+
 .cv-role__company span {
   color: var(--faint);
 }
@@ -3367,6 +3375,10 @@ ol {
   .cv-role__period,
   .cv-contact a,
   .cv-links a {
+    color: #111;
+  }
+
+  .cv-role__company a {
     color: #111;
   }
 

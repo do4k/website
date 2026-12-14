@@ -14,7 +14,7 @@ I work on the backend for sponsored listings, the auctions and ranking systems t
 
 I lead the consolidation of the Takeaway.com and Just Eat ad platforms into **Unified TopRank**, and redesigned a DynamoDB sort key that cut p99 API latency by **10x** without changing the API contract. I like problems where the fix is a better model, not more hardware.
 
-Before Just Eat, I worked on Faster Payments at **ClearBank**, handling around 100,000 outbound payments a day, and on the migration of 3.5 million customers at **OVO Energy**.
+Before Just Eat, I worked on Faster Payments at **ClearBank**, handling around 100,000 outbound payments a day, and on the migration of 3.5 million customers at **OVO Energy**. Earlier still, I worked on the Individual Learner Record at [Bud Systems](https://bud.co.uk) and on COMPACT, the Missing People case management platform, at [WPC Software](https://www.wpcsoft.com/compact).
 
 ## Education
 

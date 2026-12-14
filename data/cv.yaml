@@ -21,6 +21,7 @@ metrics:
 
 experience:
   - company: Just Eat Takeaway.com
+    url: https://www.justeattakeaway.com/
     role: Senior Software Engineer, Backend
     period: Mar 2025 to Present
     location: Bristol, UK
@@ -35,6 +36,7 @@ experience:
     stack: ["C#", ".NET 10", "AWS EKS", "Kafka", "DynamoDB", "Kubernetes"]
 
   - company: ClearBank
+    url: https://clear.bank/
     role: Senior Software Engineer, Backend
     period: Aug 2022 to Mar 2025
     location: Bristol, UK
@@ -47,6 +49,7 @@ experience:
     stack: [".NET", "Azure Service Bus", "Terraform", "Kubernetes"]
 
   - company: OVO Energy
+    url: https://www.ovoenergy.com/
     role: Software Engineer
     period: Jul 2021 to Aug 2022
     location: Bristol, UK
@@ -58,6 +61,7 @@ experience:
     stack: ["Scala", ".NET", "AWS Lambda"]
 
   - company: Bud Systems Ltd
+    url: https://bud.co.uk
     role: Software Engineer
     period: Oct 2020 to May 2021
     location: Bristol, UK
@@ -68,13 +72,16 @@ experience:
     stack: [".NET", "XML", "SQL"]
 
   - company: WPC Software
+    url: https://www.wpcsoft.com/compact
     role: Software Engineer
     period: Jun 2018 to May 2020
     location: Bristol, UK
-    summary: "COMPACT, the Missing People case management software, built with VB.NET and jQuery."
+    summary: "Worked on COMPACT, the Missing People case management platform, as part of a two-person team with a senior developer."
     bullets:
-      - "Built and maintained features for COMPACT, the Missing People case management software, using VB.NET and jQuery."
-    stack: ["VB.NET", "jQuery"]
+      - "Built and maintained features for COMPACT using VB.NET, WebForms, jQuery and SQL Server."
+      - "Performed remote upgrades of the on-prem hosted software for police forces around the UK."
+      - "Built a duplicate task detector using Levenshtein distance to catch typos, which was voted 'Most Loved Feature' at the 2020 Missing People conference."
+    stack: ["VB.NET", "WebForms", "jQuery", "SQL Server"]
 
 earlier:
   - company: Anana Ltd
@@ -110,7 +117,7 @@ education:
     period: 2014 to 2018
     note: "Built PizzaHeaven with Craig Banyard, a full end-to-end ordering and delivery suite in Java. Featured on the University of Plymouth YouTube channel."
     url: https://www.youtube.com/watch?v=pDAsz6_wgpM
-    linkText: "youtube.com/watch?v=pDAsz6_wgpM"
+    linkText: "youtu.be/pDAsz6_wgpM"
   - title: "Microsoft Exam 70-480: Programming in HTML5 with JavaScript and CSS3"
     org: Microsoft
     period: Dec 2018
