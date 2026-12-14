@@ -43,6 +43,13 @@
   linkText: "wpcsoft.com/compact"
   chips: ["VB.NET", "WebForms", "jQuery", "SQL Server"]
 
+- when: "2012 to 2013"
+  title: "Apprentice C# Software Engineer"
+  org: "Original Software"
+  current: false
+  text: "First professional role. Maintained TestDrive, a desktop automated testing application, and built several addons, including memory usage telemetry that the app used for pass/fail test metrics. Attended Basingstoke College of Technology alongside the apprenticeship."
+  chips: ["C#", "TestDrive", "Telemetry"]
+
 - when: "2014 to 2018"
   title: "BSc Computer Science"
   org: "University of Plymouth"
@@ -51,24 +58,3 @@
   url: "https://www.youtube.com/watch?v=pDAsz6_wgpM"
   linkText: "Watch the feature on YouTube"
   chips: ["Java", "PizzaHeaven"]
-
-- when: "Since 2011"
-  title: "Open-source maintainer"
-  org: "Various"
-  current: false
-  text: "A long tail of tools: Acorn, Open G Hub, OpenFingerReader, eolens, ghtop, OakTree, OpenWealth. Some solve my own problems; all of them teach me something. A few have users I've never met, which never stops being strange."
-  chips: ["Rust", "C#", "Go", "TypeScript"]
-
-- when: "Pre-LLM era"
-  title: "Acorn server emulator"
-  org: "Endless Online"
-  current: false
-  text: "Wrote an Endless Online server emulator from scratch in C#, based on a C++ implementation, when \"AI pair programmer\" meant a Stack Overflow tab and a lot of packet captures."
-  chips: ["C#", ".NET", "TCP", "EF Core"]
-
-- when: "2012"
-  title: "First professional role"
-  org: "Original Software"
-  current: false
-  text: "Started as an apprentice software engineer in Basingstoke, while an ASCII Minecraft in Pascal and a PHP social network for college were still the most ambitious things I'd built."
-  chips: ["C#", "Pascal", "PHP"]
