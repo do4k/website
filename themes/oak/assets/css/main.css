@@ -1563,6 +1563,15 @@ ol {
   color: currentColor;
 }
 
+.now-tab__gw2 {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: url("/icons/gw2.svg") center / contain no-repeat;
+  mask: url("/icons/gw2.svg") center / contain no-repeat;
+}
+
 .now-tab:hover {
   color: var(--text);
 }
