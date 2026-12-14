@@ -43,13 +43,6 @@
   linkText: "wpcsoft.com/compact"
   chips: ["VB.NET", "WebForms", "jQuery", "SQL Server"]
 
-- when: "2012 to 2013"
-  title: "Apprentice C# Software Engineer"
-  org: "Original Software"
-  current: false
-  text: "First professional role. Maintained TestDrive, a desktop automated testing application, and built several addons, including memory usage telemetry that the app used for pass/fail test metrics. Attended Basingstoke College of Technology alongside the apprenticeship."
-  chips: ["C#", "TestDrive", "Telemetry"]
-
 - when: "2014 to 2018"
   title: "BSc Computer Science"
   org: "University of Plymouth"
@@ -58,3 +51,10 @@
   url: "https://www.youtube.com/watch?v=pDAsz6_wgpM"
   linkText: "Watch the feature on YouTube"
   chips: ["Java", "PizzaHeaven"]
+
+- when: "2012 to 2013"
+  title: "Apprentice C# Software Engineer"
+  org: "Original Software"
+  current: false
+  text: "First professional role. Maintained TestDrive, a desktop automated testing application, and built several addons, including memory usage telemetry that the app used for pass/fail test metrics. Attended Basingstoke College of Technology alongside the apprenticeship."
+  chips: ["C#", "TestDrive", "Telemetry"]
