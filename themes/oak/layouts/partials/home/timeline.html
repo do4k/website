@@ -15,6 +15,9 @@
         <div class="timeline__body">
           <h3>{{ $item.title }} <span>· {{ $item.org }}</span></h3>
           <p>{{ $item.text }}</p>
+          {{- with $item.url }}
+          <p class="timeline__link"><a href="{{ . }}" target="_blank" rel="noopener">{{ $item.linkText | default "Watch the feature" }} ↗</a></p>
+          {{- end }}
           <div class="chips">
             {{- range $item.chips }}<span class="chip">{{ . }}</span>{{ end }}
           </div>

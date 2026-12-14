@@ -108,6 +108,9 @@ education:
   - title: "BSc Computer Science with Foundation, 2:1"
     org: University of Plymouth
     period: 2014 to 2018
+    note: "Built PizzaHeaven with Craig Banyard, a full end-to-end ordering and delivery suite in Java. Featured on the University of Plymouth YouTube channel."
+    url: https://www.youtube.com/watch?v=pDAsz6_wgpM
+    linkText: "youtube.com/watch?v=pDAsz6_wgpM"
   - title: "Microsoft Exam 70-480: Programming in HTML5 with JavaScript and CSS3"
     org: Microsoft
     period: Dec 2018

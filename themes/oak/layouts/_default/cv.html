@@ -90,9 +90,13 @@
           <h2>Education</h2>
           <ul class="cv-education">
             {{- range $cv.education }}
+            {{- $edu := . }}
             <li>
-              <strong>{{ .title }}</strong>
-              <span>{{ .org }} · {{ .period }}</span>
+              <strong>{{ $edu.title }}</strong>
+              <span>{{ $edu.org }} · {{ $edu.period }}</span>
+              {{- with $edu.note }}
+              <p class="cv-education__note">{{ . }}{{ with $edu.url }} <a href="{{ . }}" target="_blank" rel="noopener">{{ $edu.linkText | default "Watch" }}</a>{{ end }}</p>
+              {{- end }}
             </li>
             {{- end }}
           </ul>

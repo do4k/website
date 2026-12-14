@@ -33,6 +33,15 @@
   text: "Worked on COMPACT, the Missing People case management software, in VB.NET and jQuery."
   chips: ["VB.NET", "jQuery"]
 
+- when: "2014 to 2018"
+  title: "BSc Computer Science"
+  org: "University of Plymouth"
+  current: false
+  text: "BSc Computer Science with Foundation (2:1). Built PizzaHeaven with Craig Banyard, a full end-to-end ordering and delivery suite in Java, featured on the University of Plymouth YouTube channel."
+  url: "https://www.youtube.com/watch?v=pDAsz6_wgpM"
+  linkText: "Watch the feature on YouTube"
+  chips: ["Java", "PizzaHeaven"]
+
 - when: "Since 2011"
   title: "Open-source maintainer"
   org: "Various"

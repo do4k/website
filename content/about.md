@@ -16,6 +16,10 @@ I lead the consolidation of the Takeaway.com and Just Eat ad platforms into **Un
 
 Before Just Eat, I worked on Faster Payments at **ClearBank**, handling around 100,000 outbound payments a day, and on the migration of 3.5 million customers at **OVO Energy**.
 
+## Education
+
+I studied Computer Science at the University of Plymouth. With Craig Banyard I built **PizzaHeaven**, a full end-to-end ordering and delivery suite in Java, which was featured on the university's [YouTube channel](https://www.youtube.com/watch?v=pDAsz6_wgpM).
+
 ## What I do for fun
 
 I maintain a pile of open-source projects, most of which exist because something annoyed me:

@@ -1731,6 +1731,11 @@ ol {
   margin-top: 0.4rem;
 }
 
+.timeline__body .timeline__link {
+  margin: -0.15rem 0 0.6rem;
+  font-size: 0.82rem;
+}
+
 /* --------------------------------------------------------------------------
    Writing
    -------------------------------------------------------------------------- */
@@ -3188,6 +3193,18 @@ ol {
   font-size: 0.7rem;
 }
 
+.cv-education__note {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.cv-education__note a {
+  color: var(--blue-soft);
+  word-break: break-all;
+}
+
 .cv-links li {
   margin-bottom: 0.85rem;
 }
@@ -3395,8 +3412,13 @@ ol {
   .cv-bullets,
   .cv-earlier li,
   .cv-links p,
-  .cv-achievements li {
+  .cv-achievements li,
+  .cv-education__note {
     color: #222;
+  }
+
+  .cv-education__note a {
+    color: #111;
   }
 
   .cv-section > h2 {
