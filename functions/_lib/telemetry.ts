@@ -33,6 +33,9 @@ export interface Gw2Stats {
   world: string;
   wvwRank: number;
   fractalLevel: number;
+  playtimeSeconds?: number;
+  legendaryItems?: number;
+  masteryLevels?: number;
   characters?: number;
   goldCoins?: number;
 }
@@ -163,6 +166,9 @@ export function sanitiseReport(input: unknown): Report | null {
         world,
         wvwRank: cleanNumber(g.wvwRank, 100_000),
         fractalLevel: cleanNumber(g.fractalLevel, 1_000),
+        playtimeSeconds: cleanNumber(g.playtimeSeconds, 60 * 60 * 24 * 365 * 20) || undefined,
+        legendaryItems: cleanNumber(g.legendaryItems, 100_000) || undefined,
+        masteryLevels: cleanNumber(g.masteryLevels, 100_000) || undefined,
         characters: cleanNumber(g.characters, 1_000) || undefined,
         goldCoins: cleanNumber(g.goldCoins, 1_000_000_000_000) || undefined,
       };

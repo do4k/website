@@ -105,10 +105,13 @@
     };
 
     setStat("world", gw2.world);
-    setStat("wvwRank", gw2.wvwRank);
+    setStat("playtime", typeof gw2.playtimeSeconds === "number" ? fmtDuration(gw2.playtimeSeconds) : null);
+    setStat("legendary", gw2.legendaryItems);
     setStat("fractalLevel", gw2.fractalLevel);
+    setStat("mastery", gw2.masteryLevels);
     setStat("characters", gw2.characters);
     setStat("gold", typeof gw2.goldCoins === "number" ? fmtGold(gw2.goldCoins) : null);
+    setStat("wvwRank", gw2.wvwRank);
   }
 
   function render(data) {

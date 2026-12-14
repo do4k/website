@@ -481,6 +481,7 @@ def gw2_stats(config: dict) -> dict | None:
         "world": "",
         "wvwRank": as_int(account.get("wvw_rank")),
         "fractalLevel": as_int(account.get("fractal_level")),
+        "playtimeSeconds": as_int(account.get("age")),
     }
 
     world_id = account.get("world")
@@ -501,6 +502,18 @@ def gw2_stats(config: dict) -> dict | None:
                 if isinstance(coins, int) and coins >= 0:
                     result["goldCoins"] = coins
                 break
+
+    status, armory = get("/v2/account/legendaryarmory")
+    if status == 200 and isinstance(armory, list):
+        result["legendaryItems"] = sum(
+            as_int(item.get("count", 1)) for item in armory if isinstance(item, dict)
+        )
+
+    status, masteries = get("/v2/account/masteries")
+    if status == 200 and isinstance(masteries, list):
+        result["masteryLevels"] = sum(
+            as_int(item.get("level")) for item in masteries if isinstance(item, dict)
+        )
 
     if not result["account"] and not result["world"]:
         return None

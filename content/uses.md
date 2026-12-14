@@ -41,7 +41,7 @@ A hand-written [Hugo](https://gohugo.io/) theme called **Oak**, deployed on Clou
 
 The "live from my desktop" panel is real. A small dependency-free Python reporter runs as a systemd user timer, collects a deliberately narrow snapshot, and posts it to a Cloudflare Pages Function. The function validates a bearer token and writes the payload to KV. The site reads it back through a cached, read-only endpoint.
 
-**What it sends:** distro, kernel, desktop environment, uptime, editor, current project and language, optionally the currently playing track or most recent Steam game, and a small Guild Wars 2 summary: account name, world, WvW rank, fractal level, characters and gold.
+**What it sends:** distro, kernel, desktop environment, uptime, editor, current project and language, optionally the currently playing track or most recent Steam game, and a small Guild Wars 2 summary: account name, world, playtime, WvW rank, fractal level, mastery levels, legendary items, characters and gold.
 
 **What it never sends:** IP addresses, hostnames, window titles, shell history, files, or anything identifying other people. The Guild Wars 2 API key stays on the desktop and is never sent to the site. The reporter token is a Cloudflare secret, not a value in the repository.
 
