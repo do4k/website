@@ -1,6 +1,4 @@
 {{ define "main" }}
-{{- $img := resources.Get "img/avatar.png" -}}
-{{- $avatar := $img.Fill "640x640 Center webp q82" -}}
 <section class="page-head">
   <div class="wrap">
     {{ partial "breadcrumbs.html" . }}
@@ -17,9 +15,13 @@
       </div>
 
       <aside class="about-aside">
-        <img src="{{ $avatar.RelPermalink }}" alt="Dan Oak" width="640" height="640" loading="lazy">
-        <h2>Dan Oak</h2>
-        <p>Senior backend software engineer · UK</p>
+        <div class="about-aside__avatar">
+          <img src="{{ "/profile-picture.jpg" | relURL }}" alt="Dan Oak" width="400" height="400" loading="lazy">
+        </div>
+        <div class="about-aside__identity">
+          <h2>Dan Oak</h2>
+          <p>Senior backend software engineer · UK</p>
+        </div>
         <dl class="kv">
           <div class="kv__row"><dt>Now</dt><dd>Just Eat Takeaway</dd></div>
           <div class="kv__row"><dt>Focus</dt><dd>Backend systems</dd></div>

@@ -2673,27 +2673,64 @@ ol {
 
 .about-aside {
   position: sticky;
-  top: calc(var(--header-h) + 24px);
-  padding: 1.4rem;
+  top: calc(var(--header-h) + 104px);
+  margin-top: 96px;
+  padding: 5.2rem 1.4rem 1.4rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
+  overflow: visible;
 }
 
-.about-aside img {
+.about-aside__avatar {
+  position: absolute;
+  top: -76px;
+  left: 50%;
+  width: 152px;
+  height: 152px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--grad);
+  transform: translateX(-50%);
+  box-shadow:
+    0 18px 45px -18px rgba(77, 141, 255, 0.85),
+    0 0 0 7px color-mix(in srgb, var(--bg) 78%, transparent);
+}
+
+.about-aside__avatar img {
   width: 100%;
-  border-radius: var(--radius);
-  margin-bottom: 1rem;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid var(--surface-solid);
+  border-radius: 50%;
+  background: var(--bg-2);
+}
+
+.about-aside__identity {
+  text-align: center;
 }
 
 .about-aside h2 {
-  font-size: 1.05rem;
-  margin-bottom: 0.3rem;
+  font-size: 1.15rem;
+  margin: 0 0 0.2rem;
+}
+
+.about-aside__identity p {
+  margin: 0;
 }
 
 .about-aside p {
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.about-aside .kv {
+  text-align: left;
+}
+
+.about-aside .chips {
+  justify-content: center;
+  margin-top: 1.2rem;
 }
 
 .kv {
@@ -3698,7 +3735,8 @@ body.cheat .hero h1 .grad {
   }
 
   .about-aside {
-    position: static;
+    position: relative;
+    top: auto;
     order: -1;
   }
 
