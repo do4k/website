@@ -63,6 +63,8 @@ You need the Pages project that already serves the site.
 
    The functions live in `functions/api/now.ts` and `functions/api/report.ts` at the repository root. Pages detects them automatically; no separate Worker is required.
 
+   Important: after adding or changing a KV binding or secret, trigger a new deployment. Existing deployments do not pick up environment changes on their own.
+
    Build settings:
 
    | Setting | Value |
