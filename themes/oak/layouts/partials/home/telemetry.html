@@ -14,14 +14,13 @@
         <span class="now-panel__title">
           <span class="live-dot" aria-hidden="true"></span>
           telemetry / live snapshot
-          <span class="now-panel__sources">loki · dannas · steam · gw2 · music</span>
         </span>
         <span class="now-panel__stamp" data-now-stamp>connecting…</span>
       </div>
 
       <div class="now-tabs" role="tablist" aria-label="Telemetry sections">
-        <button class="now-tab" type="button" role="tab" id="tab-hardware" aria-controls="panel-hardware" aria-selected="true" data-tab="hardware">{{ partial "icon.html" (dict "name" "monitor" "size" 14) }}<span>hardware</span></button>
-        <button class="now-tab" type="button" role="tab" id="tab-nas" aria-controls="panel-nas" aria-selected="false" tabindex="-1" data-tab="nas">{{ partial "icon.html" (dict "name" "nas" "size" 14) }}<span>nas</span></button>
+        <button class="now-tab" type="button" role="tab" id="tab-hardware" aria-controls="panel-hardware" aria-selected="true" data-tab="hardware">{{ partial "icon.html" (dict "name" "monitor" "size" 14) }}<span>Loki</span></button>
+        <button class="now-tab" type="button" role="tab" id="tab-nas" aria-controls="panel-nas" aria-selected="false" tabindex="-1" data-tab="nas">{{ partial "icon.html" (dict "name" "nas" "size" 14) }}<span>DanNAS</span></button>
         <button class="now-tab" type="button" role="tab" id="tab-steam" aria-controls="panel-steam" aria-selected="false" tabindex="-1" data-tab="steam">{{ partial "icon.html" (dict "name" "steam" "size" 14) }}<span>steam</span></button>
         <button class="now-tab" type="button" role="tab" id="tab-gw2" aria-controls="panel-gw2" aria-selected="false" tabindex="-1" data-tab="gw2">{{ partial "icon.html" (dict "name" "gw2" "size" 14) }}<span>guild wars 2</span></button>
         <button class="now-tab" type="button" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" tabindex="-1" data-tab="music">{{ partial "icon.html" (dict "name" "music" "size" 14) }}<span>music</span></button>

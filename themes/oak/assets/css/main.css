@@ -1514,15 +1514,6 @@ ol {
   letter-spacing: 0.08em;
 }
 
-.now-panel__sources {
-  margin-left: 0.15rem;
-  padding-left: 0.65rem;
-  border-left: 1px solid var(--line);
-  color: var(--faint);
-  font-size: 0.6rem;
-  letter-spacing: 0.06em;
-  text-transform: none;
-}
   color: var(--muted);
   text-transform: uppercase;
 }
@@ -4036,12 +4027,6 @@ body.cheat .hero h1 .grad {
     row-gap: 0.3rem;
   }
 
-  .now-panel__sources {
-    border-left: 0;
-    margin-left: 0;
-    padding-left: 0;
-    flex-basis: 100%;
-  }
 
   .now-tabs {
     padding-inline: 0.5rem;
