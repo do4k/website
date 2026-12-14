@@ -5,6 +5,49 @@
   const panel = document.querySelector("[data-telemetry]");
   if (!panel) return;
 
+  const tabButtons = Array.from(panel.querySelectorAll('[role="tab"]'));
+  const tabPanels = Array.from(panel.querySelectorAll('[role="tabpanel"]'));
+
+  function activateTab(name, focus = false) {
+    tabButtons.forEach((tab) => {
+      const active = tab.dataset.tab === name;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focus) tab.focus();
+    });
+    tabPanels.forEach((tabPanel) => {
+      tabPanel.hidden = tabPanel.dataset.tabPanel !== name;
+    });
+    if (name) {
+      try {
+        localStorage.setItem("oak-telemetry-tab", name);
+      } catch (_) {}
+    }
+  }
+
+  if (tabButtons.length) {
+    tabButtons.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab.dataset.tab));
+      tab.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabButtons[(index + 1) % tabButtons.length];
+        else if (e.key === "ArrowLeft") next = tabButtons[(index - 1 + tabButtons.length) % tabButtons.length];
+        else if (e.key === "Home") next = tabButtons[0];
+        else if (e.key === "End") next = tabButtons[tabButtons.length - 1];
+        if (next) {
+          e.preventDefault();
+          activateTab(next.dataset.tab, true);
+        }
+      });
+    });
+    let saved = null;
+    try {
+      saved = localStorage.getItem("oak-telemetry-tab");
+    } catch (_) {}
+    const initial = tabButtons.find((tab) => tab.dataset.tab === saved) || tabButtons[0];
+    activateTab(initial.dataset.tab);
+  }
+
   const endpoint = (document.querySelector('meta[name="telemetry-endpoint"]')?.content || "").trim();
   const fallbackUrl = panel.dataset.fallback || "/now.json";
   const refresh = Math.max(30, Number(panel.dataset.refresh || 60)) * 1000;
@@ -30,6 +73,19 @@
     const s = Math.floor((n % 10000) / 100);
     const c = n % 100;
     return `${g.toLocaleString("en-GB")}g ${s}s ${c}c`;
+  };
+
+  const fmtBytes = (bytes) => {
+    const n = Math.max(0, Number(bytes) || 0);
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    let value = n;
+    let unit = 0;
+    while (value >= 1024 && unit < units.length - 1) {
+      value /= 1024;
+      unit += 1;
+    }
+    const digits = unit === 0 ? 0 : value >= 100 ? 0 : 1;
+    return `${value.toFixed(digits)} ${units[unit]}`;
   };
 
   const ago = (iso) => {
@@ -67,6 +123,7 @@
     const nowPlaying = d.nowPlaying && typeof d.nowPlaying === "object" ? d.nowPlaying : null;
     const lastPlayedSong = d.lastPlayedSong && typeof d.lastPlayedSong === "object" ? d.lastPlayedSong : null;
     const recentGame = d.recentGame && typeof d.recentGame === "object" ? d.recentGame : null;
+    const steam = d.steam && typeof d.steam === "object" ? d.steam : null;
     const gw2 = d.gw2 && typeof d.gw2 === "object" ? d.gw2 : null;
     return {
       distro: d.distro || "",
@@ -80,6 +137,7 @@
       nowPlaying,
       lastPlayedSong,
       recentGame,
+      steam,
       gw2,
       reportedAt: d.reportedAt || d.updatedAt || "",
       stale: Boolean(d.stale),
@@ -169,12 +227,46 @@
     if (meta) meta.textContent = "no game reported";
   }
 
+  function renderSteam(steam) {
+    const installed = panel.querySelector('[data-steam-field="installed"]');
+    const size = panel.querySelector('[data-steam-field="size"]');
+    const list = panel.querySelector("[data-steam-recent]");
+
+    if (!steam) {
+      if (installed) installed.textContent = "n/a";
+      if (size) size.textContent = "n/a";
+      if (list) list.innerHTML = '<li class="steam-recent__empty">no Steam library data</li>';
+      return;
+    }
+
+    if (installed) {
+      installed.textContent = typeof steam.installedGames === "number" ? String(steam.installedGames) : "n/a";
+    }
+    if (size) {
+      size.textContent = typeof steam.libraryBytes === "number" ? fmtBytes(steam.libraryBytes) : "n/a";
+    }
+    if (!list) return;
+    const games = Array.isArray(steam.recentGames) ? steam.recentGames : [];
+    if (!games.length) {
+      list.innerHTML = '<li class="steam-recent__empty">no recent games</li>';
+      return;
+    }
+    list.innerHTML = games
+      .map((game) => {
+        const name = escape(game.name || "unknown");
+        const when = game.playedAt ? escape(ago(game.playedAt)) : "";
+        return `<li><span>${name}</span><span>${when}</span></li>`;
+      })
+      .join("");
+  }
+
   function render(data) {
     latest = data;
 
     if (data.distro) {
       set("distro", data.distro, escape(data.desktop || data.kernel || "Linux"));
     }
+    set("kernel", data.kernel || "unknown", "Linux kernel");
     if (data.uptimeSeconds) {
       set("uptime", fmtDuration(data.uptimeSeconds), "since last boot");
     }
@@ -199,6 +291,7 @@
 
     renderLastSong(data.lastPlayedSong, data.nowPlaying);
     renderLastGame(data.recentGame);
+    renderSteam(data.steam);
     renderGw2(data.gw2);
 
     const reported = data.reportedAt ? new Date(data.reportedAt) : null;

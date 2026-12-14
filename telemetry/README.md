@@ -24,6 +24,7 @@ If the API is unreachable, the site falls back to the build-time snapshot in `da
 | `nowPlaying` | title, artist, source | optional; `playerctl` or a JSON file, only while playing |
 | `lastPlayedSong` | title, artist, source, playedAt | last non-null track remembered in local state |
 | `recentGame` | Path of Exile 2 | most recent `LastPlayed` in Steam's app manifests |
+| `steam` | installed games, library size, recent games | local Steam manifests; no key required |
 | `gw2` | account, world, playtime, WvW rank, fractal, mastery points, legendary items, characters, gold | optional; requires a GW2 API key with `account`, `characters`, `wallet` and `unlocks` scopes |
 | `reportedAt` | server timestamp | set by the function, not the client |
 
@@ -131,7 +132,7 @@ python3 report.py --loop 300
 
 ## 3. Steam
 
-No API key is required. The reporter reads `appmanifest_*.acf` files across your Steam libraries, picks the highest `LastPlayed`, and maps it to the game name. This works for native Steam and the Flatpak.
+No API key is required. The reporter reads `appmanifest_*.acf` files across your Steam libraries, picks the highest `LastPlayed`, counts installed games, sums `SizeOnDisk`, and lists the three most recently played titles. This works for native Steam and the Flatpak. The owned-game total and lifetime playtime would need the optional Steam API key and SteamID.
 
 Optionally, set `steam.api_key` and `steam.steam_id` in the config to query `GetRecentlyPlayedGames` as a fallback (useful if the game library is on another machine).
 

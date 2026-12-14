@@ -370,6 +370,65 @@ def recent_steam_game(config: dict) -> dict | None:
     return best
 
 
+def steam_library_stats() -> dict | None:
+    """Installed Steam library size and the most recently played titles."""
+    games: list[dict] = []
+    for root in steam_roots():
+        for manifest in (root / "steamapps").glob("appmanifest_*.acf"):
+            try:
+                text = manifest.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            name = re.search(r'"name"\s+"([^"]+)"', text)
+            if not name:
+                continue
+            appid = re.search(r'"appid"\s+"(\d+)"', text)
+            played = re.search(r'"LastPlayed"\s+"(\d+)"', text)
+            size = re.search(r'"SizeOnDisk"\s+"(\d+)"', text)
+            games.append({
+                "name": name.group(1)[:120],
+                "appId": int(appid.group(1)) if appid else None,
+                "lastPlayed": int(played.group(1)) if played else 0,
+                "size": int(size.group(1)) if size else 0,
+            })
+
+    if not games:
+        return None
+
+    # The same install can appear in more than one Steam library root.
+    unique: dict[object, dict] = {}
+    for game in games:
+        key = game["appId"] or game["name"]
+        existing = unique.get(key)
+        if (
+            existing is None
+            or game["lastPlayed"] > existing["lastPlayed"]
+            or (game["lastPlayed"] == existing["lastPlayed"] and game["size"] > existing["size"])
+        ):
+            unique[key] = game
+    games = list(unique.values())
+
+    recent = sorted(
+        (game for game in games if game["lastPlayed"] > 0),
+        key=lambda game: game["lastPlayed"],
+        reverse=True,
+    )[:3]
+
+    return {
+        "installedGames": len(games),
+        "libraryBytes": sum(game["size"] for game in games),
+        "recentGames": [
+            {
+                "name": game["name"],
+                "playedAt": datetime.fromtimestamp(game["lastPlayed"], tz=timezone.utc)
+                .isoformat()
+                .replace("+00:00", "Z"),
+            }
+            for game in recent
+        ],
+    }
+
+
 def youtube_music_sink_active() -> bool:
     """True if an uncorked PipeWire/Pulse sink is labelled YouTube Music.
 
@@ -587,6 +646,7 @@ def collect(config: dict) -> dict:
         "nowPlaying": current_song,
         "lastPlayedSong": last_song,
         "recentGame": recent_steam_game(config),
+        "steam": steam_library_stats(),
         "gw2": gw2_stats(config),
     }
 

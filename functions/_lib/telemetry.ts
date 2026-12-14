@@ -29,6 +29,17 @@ export interface LastPlayedSong {
   playedAt: string;
 }
 
+export interface SteamRecent {
+  name: string;
+  playedAt: string;
+}
+
+export interface SteamStats {
+  installedGames: number;
+  libraryBytes: number;
+  recentGames: SteamRecent[];
+}
+
 export interface RecentGame {
   name: string;
   appId?: number;
@@ -63,6 +74,7 @@ export interface Report {
   nowPlaying: NowPlaying | null;
   lastPlayedSong: LastPlayedSong | null;
   recentGame: RecentGame | null;
+  steam: SteamStats | null;
   gw2: Gw2Stats | null;
   reportedAt: string;
   version: number;
@@ -179,6 +191,29 @@ export function sanitiseReport(input: unknown): Report | null {
     }
   }
 
+  const steamRaw = body.steam;
+  let steam: SteamStats | null = null;
+  if (steamRaw && typeof steamRaw === "object") {
+    const st = steamRaw as Record<string, unknown>;
+    const installedGames = cleanNumber(st.installedGames, 100_000);
+    const libraryBytes = cleanNumber(st.libraryBytes, 1_000_000_000_000_000);
+    const recentGames: SteamRecent[] = Array.isArray(st.recentGames)
+      ? st.recentGames
+          .slice(0, 5)
+          .map((item) => {
+            if (!item || typeof item !== "object") return null;
+            const game = item as Record<string, unknown>;
+            const name = clean(game.name, 120);
+            if (!name) return null;
+            return { name, playedAt: isoOrEmpty(game.playedAt) };
+          })
+          .filter((item): item is SteamRecent => item !== null)
+      : [];
+    if (installedGames || libraryBytes || recentGames.length) {
+      steam = { installedGames, libraryBytes, recentGames };
+    }
+  }
+
   const gw2Raw = body.gw2;
   let gw2: Gw2Stats | null = null;
   if (gw2Raw && typeof gw2Raw === "object") {
@@ -215,12 +250,13 @@ export function sanitiseReport(input: unknown): Report | null {
     nowPlaying,
     lastPlayedSong,
     recentGame,
+    steam,
     gw2,
     reportedAt: new Date().toISOString(),
     version: REPORT_VERSION,
   };
 
-  if (!report.distro && !report.editor && !report.project && !report.gw2 && !report.lastPlayedSong) return null;
+  if (!report.distro && !report.editor && !report.project && !report.gw2 && !report.lastPlayedSong && !report.steam) return null;
   return report;
 }
 

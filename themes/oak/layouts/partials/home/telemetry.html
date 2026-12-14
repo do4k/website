@@ -18,60 +18,97 @@
         <span class="now-panel__stamp" data-now-stamp>connecting…</span>
       </div>
 
-      <div class="now-grid">
-        <div class="now-tile" data-now="distro">
-          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "monitor" "size" 13) }} operating system</div>
-          <div class="now-tile__value">{{ $now.distro | default "waiting" }}</div>
-          <div class="now-tile__meta">{{ $now.desktop | default "waiting for the reporter" }}</div>
-        </div>
+      <div class="now-tabs" role="tablist" aria-label="Telemetry sections">
+        <button class="now-tab" type="button" role="tab" id="tab-hardware" aria-controls="panel-hardware" aria-selected="true" data-tab="hardware">hardware</button>
+        <button class="now-tab" type="button" role="tab" id="tab-steam" aria-controls="panel-steam" aria-selected="false" tabindex="-1" data-tab="steam">steam</button>
+        <button class="now-tab" type="button" role="tab" id="tab-gw2" aria-controls="panel-gw2" aria-selected="false" tabindex="-1" data-tab="gw2">guild wars 2</button>
+        <button class="now-tab" type="button" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" tabindex="-1" data-tab="music">music</button>
+      </div>
 
-        <div class="now-tile" data-now="uptime">
-          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "clock" "size" 13) }} uptime</div>
-          <div class="now-tile__value">waiting</div>
-          <div class="now-tile__meta">since last boot</div>
-        </div>
+      <div class="now-tab-panel" id="panel-hardware" role="tabpanel" aria-labelledby="tab-hardware" data-tab-panel="hardware">
+        <div class="now-grid">
+          <div class="now-tile" data-now="distro">
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "monitor" "size" 13) }} operating system</div>
+            <div class="now-tile__value">{{ $now.distro | default "waiting" }}</div>
+            <div class="now-tile__meta">{{ $now.desktop | default "waiting for the reporter" }}</div>
+          </div>
 
-        <div class="now-tile" data-now="editor">
-          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "terminal" "size" 13) }} in the editor</div>
-          <div class="now-tile__value">{{ $now.editor | default "OpenCode" }}</div>
-          <div class="now-tile__meta">{{ $now.project | default "building something" }}{{ with $now.language }} · {{ . }}{{ end }}</div>
-        </div>
+          <div class="now-tile" data-now="kernel">
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "cpu" "size" 13) }} kernel</div>
+            <div class="now-tile__value">waiting</div>
+            <div class="now-tile__meta">Linux kernel</div>
+          </div>
 
-        <div class="now-tile" data-now="playing">
-          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} now playing</div>
-          <div class="now-tile__value">waiting</div>
-          <div class="now-tile__meta">waiting for a report</div>
+          <div class="now-tile" data-now="uptime">
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "clock" "size" 13) }} uptime</div>
+            <div class="now-tile__value">waiting</div>
+            <div class="now-tile__meta">since last boot</div>
+          </div>
+
+          <div class="now-tile" data-now="editor">
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "terminal" "size" 13) }} in the editor</div>
+            <div class="now-tile__value">{{ $now.editor | default "OpenCode" }}</div>
+            <div class="now-tile__meta">{{ $now.project | default "building something" }}{{ with $now.language }} · {{ . }}{{ end }}</div>
+          </div>
         </div>
       </div>
 
-      <div class="now-media">
-        <div class="now-media__item" data-media-song>
-          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} last played song</div>
-          <div class="now-tile__value" data-last-song="title">{{ with $now.lastPlayedSong }}{{ .title | default "nothing yet" }}{{ else }}nothing yet{{ end }}</div>
-          <div class="now-tile__meta" data-last-song="meta">{{ with $now.lastPlayedSong }}{{ .artist | default .source | default "no song reported" }}{{ else }}no song reported{{ end }}</div>
+      <div class="now-tab-panel" id="panel-steam" role="tabpanel" aria-labelledby="tab-steam" data-tab-panel="steam" hidden>
+        <div class="steam-stats">
+          <div class="steam-stat">
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "gamepad" "size" 13) }} last played game</div>
+            <div class="now-tile__value" data-last-game="title">{{ with $now.recentGame }}{{ .name | default "nothing yet" }}{{ else }}nothing yet{{ end }}</div>
+            <div class="now-tile__meta" data-last-game="meta">{{ with $now.recentGame }}{{ .source | default "Steam" }}{{ else }}no game reported{{ end }}</div>
+          </div>
+          <div class="steam-stat">
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "layers" "size" 13) }} installed games</div>
+            <div class="now-tile__value" data-steam-field="installed">{{ with $now.steam }}{{ .installedGames }}{{ else }}waiting{{ end }}</div>
+            <div class="now-tile__meta">Steam library</div>
+          </div>
+          <div class="steam-stat">
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "database" "size" 13) }} library size</div>
+            <div class="now-tile__value" data-steam-field="size">waiting</div>
+            <div class="now-tile__meta">installed on disk</div>
+          </div>
         </div>
-        <div class="now-media__item" data-media-game>
-          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "gamepad" "size" 13) }} last played game</div>
-          <div class="now-tile__value" data-last-game="title">{{ with $now.recentGame }}{{ .name | default "nothing yet" }}{{ else }}nothing yet{{ end }}</div>
-          <div class="now-tile__meta" data-last-game="meta">{{ with $now.recentGame }}{{ .source | default "Steam" }}{{ else }}no game reported{{ end }}</div>
+        <div class="steam-recent">
+          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "clock" "size" 13) }} recent games</div>
+          <ul class="steam-recent__list" data-steam-recent></ul>
         </div>
       </div>
 
-      <div class="now-gw2" data-gw2 hidden aria-label="Guild Wars 2 telemetry">
-        <div class="now-gw2__brand">
-          {{ partial "icon.html" (dict "name" "gamepad" "size" 14) }}
-          <span>Guild Wars 2</span>
-          <b data-gw2-field="account"></b>
+      <div class="now-tab-panel" id="panel-gw2" role="tabpanel" aria-labelledby="tab-gw2" data-tab-panel="gw2" hidden>
+        <div class="now-gw2" data-gw2 hidden aria-label="Guild Wars 2 telemetry">
+          <div class="now-gw2__brand">
+            {{ partial "icon.html" (dict "name" "gamepad" "size" 14) }}
+            <span>Guild Wars 2</span>
+            <b data-gw2-field="account"></b>
+          </div>
+          <div class="now-gw2__stats">
+            <div data-gw2-stat="world"><small>world</small><b data-gw2-field="world"></b></div>
+            <div data-gw2-stat="playtime"><small>playtime</small><b data-gw2-field="playtime"></b></div>
+            <div data-gw2-stat="legendary"><small>legendary items</small><b data-gw2-field="legendaryItems"></b></div>
+            <div data-gw2-stat="fractalLevel"><small>fractal</small><b data-gw2-field="fractalLevel"></b></div>
+            <div data-gw2-stat="mastery"><small>mastery points</small><b data-gw2-field="masteryPoints"></b></div>
+            <div data-gw2-stat="characters"><small>characters</small><b data-gw2-field="characters"></b></div>
+            <div data-gw2-stat="gold"><small>gold</small><b data-gw2-field="gold"></b></div>
+            <div data-gw2-stat="wvwRank"><small>WvW rank</small><b data-gw2-field="wvwRank"></b></div>
+          </div>
         </div>
-        <div class="now-gw2__stats">
-          <div data-gw2-stat="world"><small>world</small><b data-gw2-field="world"></b></div>
-          <div data-gw2-stat="playtime"><small>playtime</small><b data-gw2-field="playtime"></b></div>
-          <div data-gw2-stat="legendary"><small>legendary items</small><b data-gw2-field="legendaryItems"></b></div>
-          <div data-gw2-stat="fractalLevel"><small>fractal</small><b data-gw2-field="fractalLevel"></b></div>
-          <div data-gw2-stat="mastery"><small>mastery points</small><b data-gw2-field="masteryPoints"></b></div>
-          <div data-gw2-stat="characters"><small>characters</small><b data-gw2-field="characters"></b></div>
-          <div data-gw2-stat="gold"><small>gold</small><b data-gw2-field="gold"></b></div>
-          <div data-gw2-stat="wvwRank"><small>WvW rank</small><b data-gw2-field="wvwRank"></b></div>
+      </div>
+
+      <div class="now-tab-panel" id="panel-music" role="tabpanel" aria-labelledby="tab-music" data-tab-panel="music" hidden>
+        <div class="now-media now-media--music">
+          <div class="now-media__item" data-now="playing" data-media-now>
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} now playing</div>
+            <div class="now-tile__value">waiting</div>
+            <div class="now-tile__meta">waiting for a report</div>
+          </div>
+          <div class="now-media__item" data-media-song>
+            <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} last played song</div>
+            <div class="now-tile__value" data-last-song="title">{{ with $now.lastPlayedSong }}{{ .title | default "nothing yet" }}{{ else }}nothing yet{{ end }}</div>
+            <div class="now-tile__meta" data-last-song="meta">{{ with $now.lastPlayedSong }}{{ .artist | default .source | default "no song reported" }}{{ else }}no song reported{{ end }}</div>
+          </div>
         </div>
       </div>
 
@@ -87,7 +124,7 @@
       <div class="capability" data-reveal>
         <div class="capability__icon">{{ partial "icon.html" (dict "name" "shield" "size" 20) }}</div>
         <h3>What leaves the machine</h3>
-        <p>Distro, kernel, desktop, uptime, editor, an optional now-playing track, the last played song, the last played Steam game, and a small Guild Wars 2 summary: account, world, playtime, WvW rank, fractal level, mastery points, legendary items, characters and gold. The GW2 API key stays on the desktop. No window titles, no shell history, no files, no IP addresses.</p>
+        <p>Distro, kernel, desktop, uptime, editor, an optional now-playing track, the last played song, the last played Steam game, Steam library stats (installed games, library size, recent games), and a small Guild Wars 2 summary: account, world, playtime, WvW rank, fractal level, mastery points, legendary items, characters and gold. The GW2 API key stays on the desktop. No window titles, no shell history, no files, no IP addresses.</p>
       </div>
       <div class="capability" data-reveal style="--delay:80ms">
         <div class="capability__icon">{{ partial "icon.html" (dict "name" "code" "size" 20) }}</div>

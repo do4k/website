@@ -1525,6 +1525,112 @@ ol {
   color: var(--faint);
 }
 
+.now-tabs {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.now-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.now-tab {
+  padding: 0.72rem 0.85rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.now-tab:hover {
+  color: var(--text);
+}
+
+.now-tab[aria-selected="true"] {
+  border-bottom-color: var(--blue);
+  background: rgba(77, 141, 255, 0.07);
+  color: var(--text);
+}
+
+.now-tab-panel[hidden] {
+  display: none;
+}
+
+.now-tab-panel .now-media {
+  border-top: 0;
+}
+
+.now-tab-panel .now-gw2 {
+  border-top: 0;
+  background: none;
+}
+
+.steam-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.steam-stat {
+  min-width: 0;
+  padding: 1.15rem 1.25rem;
+  border-right: 1px solid var(--line);
+}
+
+.steam-stat:last-child {
+  border-right: 0;
+}
+
+.steam-stat .now-tile__value {
+  font-size: 1.05rem;
+}
+
+.steam-recent {
+  padding: 1rem 1.35rem 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.steam-recent__list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steam-recent__list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.steam-recent__list li span:last-child {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.steam-recent__empty {
+  color: var(--faint) !important;
+  font-family: var(--font-mono);
+  font-size: 0.7rem !important;
+}
+
 .now-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1598,6 +1704,10 @@ ol {
 
 .now-media.is-single {
   grid-template-columns: 1fr;
+}
+
+.now-media.is-single .now-media__item {
+  border-right: 0;
 }
 
 .now-media__item[hidden] {
@@ -3884,6 +3994,31 @@ body.cheat .hero h1 .grad {
 
   .now-tile:last-child {
     border-bottom: 0;
+  }
+
+  .now-tabs {
+    padding-inline: 0.5rem;
+  }
+
+  .now-tab {
+    padding-inline: 0.65rem;
+  }
+
+  .steam-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .steam-stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .steam-stat:last-child {
+    border-bottom: 0;
+  }
+
+  .steam-recent {
+    padding-inline: 1rem;
   }
 
   .now-media {

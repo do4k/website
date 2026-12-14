@@ -2,7 +2,7 @@
   "host": "danoak-desktop",
   "distro": "CachyOS",
   "kernel": "",
-  "desktop": "KDE Plasma · Wayland",
+  "desktop": "KDE Plasma \u00b7 Wayland",
   "editor": "OpenCode",
   "editorVersion": "",
   "project": "Open G Hub",
@@ -28,5 +28,23 @@
     "goldCoins": 2098157
   },
   "reportedAt": "2026-12-14T12:00:00Z",
-  "stale": true
+  "stale": true,
+  "steam": {
+    "installedGames": 18,
+    "libraryBytes": 668284876025,
+    "recentGames": [
+      {
+        "name": "Path of Exile 2",
+        "playedAt": "2026-12-14T16:56:50Z"
+      },
+      {
+        "name": "Guild Wars 2\u00ae",
+        "playedAt": "2026-12-12T22:18:12Z"
+      },
+      {
+        "name": "RuneScape: Dragonwilds",
+        "playedAt": "2026-12-12T10:57:20Z"
+      }
+    ]
+  }
 }
