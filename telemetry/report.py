@@ -509,11 +509,16 @@ def gw2_stats(config: dict) -> dict | None:
             as_int(item.get("count", 1)) for item in armory if isinstance(item, dict)
         )
 
-    status, masteries = get("/v2/account/masteries")
-    if status == 200 and isinstance(masteries, list):
-        result["masteryLevels"] = sum(
-            as_int(item.get("level")) for item in masteries if isinstance(item, dict)
-        )
+    status, mastery_points = get("/v2/account/mastery/points")
+    if status == 200 and isinstance(mastery_points, dict):
+        totals = mastery_points.get("totals")
+        if isinstance(totals, list):
+            result["masteryPoints"] = sum(
+                as_int(item.get("spent")) for item in totals if isinstance(item, dict)
+            )
+            result["masteryPointsEarned"] = sum(
+                as_int(item.get("earned")) for item in totals if isinstance(item, dict)
+            )
 
     if not result["account"] and not result["world"]:
         return None

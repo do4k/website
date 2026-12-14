@@ -23,7 +23,7 @@ If the API is unreachable, the site falls back to the build-time snapshot in `da
 | `project`, `language` | Open G Hub, Rust | inferred from the OpenCode process cwd and its manifest |
 | `nowPlaying` | title, artist, source | optional; `playerctl` or a JSON file |
 | `recentGame` | Path of Exile 2 | most recent `LastPlayed` in Steam's app manifests |
-| `gw2` | account, world, playtime, WvW rank, fractal, mastery levels, legendary items, characters, gold | optional; requires a GW2 API key with `account`, `characters`, `wallet` and `unlocks` scopes |
+| `gw2` | account, world, playtime, WvW rank, fractal, mastery points, legendary items, characters, gold | optional; requires a GW2 API key with `account`, `characters`, `wallet` and `unlocks` scopes |
 | `reportedAt` | server timestamp | set by the function, not the client |
 
 **Never sent:** hostname, username, IP address, file paths, window titles, shell history, browser history, Steam credentials, the Guild Wars 2 API key, or any other person's data. `host` is a static label from your config (default `"desktop"`).
@@ -164,7 +164,7 @@ Add it to `~/.config/oak-telemetry/config.json`:
 
 Or set `GW2_API_KEY` in the environment.
 
-The reporter calls the official Guild Wars 2 API on each run and sends only a summary: account name, world, playtime, WvW rank, fractal level, mastery levels, legendary item count, character count and coin balance. The key stays on the desktop, is never sent to Cloudflare, and the browser never calls the GW2 API directly.
+The reporter calls the official Guild Wars 2 API on each run and sends only a summary: account name, world, playtime, WvW rank, fractal level, mastery points, legendary item count, character count and coin balance. The key stays on the desktop, is never sent to Cloudflare, and the browser never calls the GW2 API directly.
 
 If a scope is missing, the related field is omitted. You can check what a key is allowed to read with the `/v2/tokeninfo` endpoint.
 

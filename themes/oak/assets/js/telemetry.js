@@ -95,20 +95,29 @@
     const account = wrap.querySelector('[data-gw2-field="account"]');
     if (account) account.textContent = gw2.account || "";
 
-    const setStat = (name, value) => {
+    const setStat = (name, value, title) => {
       const el = wrap.querySelector(`[data-gw2-stat="${name}"]`);
       if (!el) return;
       const text = value === undefined || value === null || value === "" ? "" : String(value);
       el.hidden = !text;
       const target = el.querySelector("b");
-      if (target) target.textContent = text;
+      if (target) {
+        target.textContent = text;
+        target.title = text ? title || "" : "";
+      }
     };
 
     setStat("world", gw2.world);
     setStat("playtime", typeof gw2.playtimeSeconds === "number" ? fmtDuration(gw2.playtimeSeconds) : null);
     setStat("legendary", gw2.legendaryItems);
     setStat("fractalLevel", gw2.fractalLevel);
-    setStat("mastery", gw2.masteryLevels);
+    setStat(
+      "mastery",
+      gw2.masteryPoints,
+      typeof gw2.masteryPointsEarned === "number"
+        ? `${gw2.masteryPoints} spent of ${gw2.masteryPointsEarned} earned`
+        : undefined
+    );
     setStat("characters", gw2.characters);
     setStat("gold", typeof gw2.goldCoins === "number" ? fmtGold(gw2.goldCoins) : null);
     setStat("wvwRank", gw2.wvwRank);
