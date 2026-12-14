@@ -65,6 +65,7 @@
   function normalise(raw) {
     const d = raw && typeof raw === "object" ? raw : {};
     const nowPlaying = d.nowPlaying && typeof d.nowPlaying === "object" ? d.nowPlaying : null;
+    const lastPlayedSong = d.lastPlayedSong && typeof d.lastPlayedSong === "object" ? d.lastPlayedSong : null;
     const recentGame = d.recentGame && typeof d.recentGame === "object" ? d.recentGame : null;
     const gw2 = d.gw2 && typeof d.gw2 === "object" ? d.gw2 : null;
     return {
@@ -77,6 +78,7 @@
       project: d.project || "",
       language: d.language || "",
       nowPlaying,
+      lastPlayedSong,
       recentGame,
       gw2,
       reportedAt: d.reportedAt || d.updatedAt || "",
@@ -123,6 +125,39 @@
     setStat("wvwRank", gw2.wvwRank);
   }
 
+  function renderLastSong(song) {
+    const title = panel.querySelector('[data-last-song="title"]');
+    const meta = panel.querySelector('[data-last-song="meta"]');
+    if (song && song.title) {
+      if (title) title.textContent = song.title;
+      const bits = [
+        song.artist,
+        song.source,
+        song.playedAt ? `played ${ago(song.playedAt)}` : "",
+      ].filter(Boolean);
+      if (meta) meta.textContent = bits.join(" · ");
+      return;
+    }
+    if (title) title.textContent = "nothing yet";
+    if (meta) meta.textContent = "no song reported";
+  }
+
+  function renderLastGame(game) {
+    const title = panel.querySelector('[data-last-game="title"]');
+    const meta = panel.querySelector('[data-last-game="meta"]');
+    if (game && game.name) {
+      if (title) title.textContent = game.name;
+      const bits = [
+        game.source || "Steam",
+        game.playedAt ? `last played ${ago(game.playedAt)}` : "",
+      ].filter(Boolean);
+      if (meta) meta.textContent = bits.join(" · ");
+      return;
+    }
+    if (title) title.textContent = "nothing yet";
+    if (meta) meta.textContent = "no game reported";
+  }
+
   function render(data) {
     latest = data;
 
@@ -147,19 +182,12 @@
         playing.title,
         `${escape(playing.artist || "")}${playing.artist ? " · " : ""}${escape(playing.source || "now playing")}`
       );
-    } else if (data.recentGame && data.recentGame.name) {
-      set(
-        "playing",
-        data.recentGame.name,
-        `${escape(data.recentGame.source || "Steam")} · last played${data.recentGame.playedAt ? ` ${escape(ago(data.recentGame.playedAt))}` : ""}`
-      );
     } else {
       set("playing", "Quiet on the speakers", "no media reported");
     }
 
-    const playingLabel = panel.querySelector('[data-now-label="playing"]');
-    if (playingLabel) playingLabel.textContent = playing && playing.title ? "now playing" : "last played";
-
+    renderLastSong(data.lastPlayedSong);
+    renderLastGame(data.recentGame);
     renderGw2(data.gw2);
 
     const reported = data.reportedAt ? new Date(data.reportedAt) : null;

@@ -9,7 +9,10 @@ Type=oneshot
 ExecStart=%h/.local/bin/oak-telemetry --once
 EnvironmentFile=-%h/.config/oak-telemetry/env
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-# Reads only; the reporter has no reason to write outside its own config.
+# Writable state for the last-played-song memory, even with a read-only home.
+StateDirectory=oak-telemetry
+StateDirectoryMode=0700
+# Reads the machine and writes only its own state directory.
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict

@@ -38,9 +38,22 @@
         </div>
 
         <div class="now-tile" data-now="playing">
-          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} <span data-now-label="playing">last played</span></div>
-          <div class="now-tile__value">{{ with $now.recentGame }}{{ .name | default "waiting" }}{{ else }}waiting{{ end }}</div>
+          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} now playing</div>
+          <div class="now-tile__value">waiting</div>
           <div class="now-tile__meta">waiting for a report</div>
+        </div>
+      </div>
+
+      <div class="now-media">
+        <div class="now-media__item">
+          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} last played song</div>
+          <div class="now-tile__value" data-last-song="title">{{ with $now.lastPlayedSong }}{{ .title | default "nothing yet" }}{{ else }}nothing yet{{ end }}</div>
+          <div class="now-tile__meta" data-last-song="meta">{{ with $now.lastPlayedSong }}{{ .artist | default .source | default "no song reported" }}{{ else }}no song reported{{ end }}</div>
+        </div>
+        <div class="now-media__item">
+          <div class="now-tile__label">{{ partial "icon.html" (dict "name" "gamepad" "size" 13) }} last played game</div>
+          <div class="now-tile__value" data-last-game="title">{{ with $now.recentGame }}{{ .name | default "nothing yet" }}{{ else }}nothing yet{{ end }}</div>
+          <div class="now-tile__meta" data-last-game="meta">{{ with $now.recentGame }}{{ .source | default "Steam" }}{{ else }}no game reported{{ end }}</div>
         </div>
       </div>
 
@@ -74,7 +87,7 @@
       <div class="capability" data-reveal>
         <div class="capability__icon">{{ partial "icon.html" (dict "name" "shield" "size" 20) }}</div>
         <h3>What leaves the machine</h3>
-        <p>Distro, kernel, desktop, uptime, editor, an optional now-playing track, and a small Guild Wars 2 summary: account, world, playtime, WvW rank, fractal level, mastery points, legendary items, characters and gold. The GW2 API key stays on the desktop. No window titles, no shell history, no files, no IP addresses.</p>
+        <p>Distro, kernel, desktop, uptime, editor, an optional now-playing track, the last played song, the last played Steam game, and a small Guild Wars 2 summary: account, world, playtime, WvW rank, fractal level, mastery points, legendary items, characters and gold. The GW2 API key stays on the desktop. No window titles, no shell history, no files, no IP addresses.</p>
       </div>
       <div class="capability" data-reveal style="--delay:80ms">
         <div class="capability__icon">{{ partial "icon.html" (dict "name" "code" "size" 20) }}</div>

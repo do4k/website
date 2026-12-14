@@ -616,7 +616,7 @@
         }
         const d = result.data || {};
         const gw2 = d.gw2 && typeof d.gw2 === "object" ? d.gw2 : null;
-        if (!d.reportedAt && !d.distro && !d.editor && !gw2) {
+        if (!d.reportedAt && !d.distro && !d.editor && !gw2 && !d.lastPlayedSong && !d.recentGame) {
           line(`<span class="warn">no report yet</span> <span class="dim">· the reporter has not posted a snapshot</span>`);
           return;
         }
@@ -627,7 +627,11 @@
         line(`  <span class="dim">editor</span>    ${escapeHtml(d.editor || "unknown")}${d.project ? ` <span class="dim">· ${escapeHtml(d.project)}</span>` : ""}`);
         if (d.nowPlaying?.title) {
           line(`  <span class="dim">playing</span>   ${escapeHtml(d.nowPlaying.title)} <span class="dim">· ${escapeHtml(d.nowPlaying.artist || d.nowPlaying.source || "now playing")}</span>`);
-        } else if (d.recentGame?.name) {
+        } else if (d.lastPlayedSong?.title) {
+          const bits = [d.lastPlayedSong.artist, d.lastPlayedSong.source].filter(Boolean).join(" · ");
+          line(`  <span class="dim">last song</span> ${escapeHtml(d.lastPlayedSong.title)} <span class="dim">· ${escapeHtml(bits || "unknown")}</span>`);
+        }
+        if (d.recentGame?.name) {
           line(`  <span class="dim">last game</span> ${escapeHtml(d.recentGame.name)} <span class="dim">· ${escapeHtml(d.recentGame.source || "Steam")}</span>`);
         }
         if (gw2 && (gw2.account || gw2.world)) {

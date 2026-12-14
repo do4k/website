@@ -21,7 +21,8 @@ If the API is unreachable, the site falls back to the build-time snapshot in `da
 | `uptimeSeconds` | 18720 | `/proc/uptime` |
 | `editor`, `editorVersion` | OpenCode, 1.2.3 | detected, or set in config |
 | `project`, `language` | Open G Hub, Rust | inferred from the OpenCode process cwd and its manifest |
-| `nowPlaying` | title, artist, source | optional; `playerctl` or a JSON file |
+| `nowPlaying` | title, artist, source | optional; `playerctl` or a JSON file, only while playing |
+| `lastPlayedSong` | title, artist, source, playedAt | last non-null track remembered in local state |
 | `recentGame` | Path of Exile 2 | most recent `LastPlayed` in Steam's app manifests |
 | `gw2` | account, world, playtime, WvW rank, fractal, mastery points, legendary items, characters, gold | optional; requires a GW2 API key with `account`, `characters`, `wallet` and `unlocks` scopes |
 | `reportedAt` | server timestamp | set by the function, not the client |
@@ -148,7 +149,9 @@ There is no public listening-history API, so the reporter supports two local sou
 
    The file is ignored if it has not been touched for two hours, so stale tracks disappear on their own.
 
-If neither source has a track, the site shows the most recent Steam game instead. The panel never invents a "now playing".
+If neither source has a track, `nowPlaying` is null. The reporter remembers the last non-null track in `~/.local/state/oak-telemetry/state.json` (or `$STATE_DIRECTORY` under systemd) and sends it as `lastPlayedSong`. The site shows that separately from the most recent Steam game. Only the latest track is kept, not a listening history.
+
+The systemd service uses `StateDirectory=oak-telemetry` so it can write this file while the rest of the home directory stays read-only.
 
 ## 5. Guild Wars 2
 
@@ -235,6 +238,7 @@ Public, read-only, cached for 30 seconds at the edge.
   "project": "Open G Hub",
   "language": "Rust",
   "nowPlaying": null,
+  "lastPlayedSong": { "title": "…", "artist": "…", "source": "YouTube Music", "playedAt": "…" },
   "recentGame": { "name": "Path of Exile 2", "source": "Steam", "playedAt": "…" },
   "gw2": { "account": "…", "world": "Gandara", "wvwRank": 853, "fractalLevel": 100, "characters": 23, "goldCoins": 2098157 },
   "reportedAt": "2026-12-14T14:47:47Z",

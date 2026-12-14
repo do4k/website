@@ -9,6 +9,7 @@
   "language": "Rust",
   "uptimeSeconds": 0,
   "nowPlaying": null,
+  "lastPlayedSong": null,
   "recentGame": {
     "name": "Path of Exile 2",
     "source": "Steam",

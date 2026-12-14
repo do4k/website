@@ -21,6 +21,14 @@ export interface NowPlaying {
   source: string;
 }
 
+export interface LastPlayedSong {
+  title: string;
+  artist: string;
+  album?: string;
+  source: string;
+  playedAt: string;
+}
+
 export interface RecentGame {
   name: string;
   appId?: number;
@@ -53,6 +61,7 @@ export interface Report {
   project: string;
   language: string;
   nowPlaying: NowPlaying | null;
+  lastPlayedSong: LastPlayedSong | null;
   recentGame: RecentGame | null;
   gw2: Gw2Stats | null;
   reportedAt: string;
@@ -141,6 +150,21 @@ export function sanitiseReport(input: unknown): Report | null {
     }
   }
 
+  const lastSongRaw = body.lastPlayedSong;
+  let lastPlayedSong: LastPlayedSong | null = null;
+  if (lastSongRaw && typeof lastSongRaw === "object") {
+    const song = lastSongRaw as Record<string, unknown>;
+    if (clean(song.title)) {
+      lastPlayedSong = {
+        title: clean(song.title),
+        artist: clean(song.artist),
+        album: clean(song.album),
+        source: clean(song.source) || "unknown",
+        playedAt: isoOrEmpty(song.playedAt),
+      };
+    }
+  }
+
   const recentRaw = body.recentGame;
   let recentGame: RecentGame | null = null;
   if (recentRaw && typeof recentRaw === "object") {
@@ -189,13 +213,14 @@ export function sanitiseReport(input: unknown): Report | null {
     project: clean(body.project),
     language: clean(body.language, 40),
     nowPlaying,
+    lastPlayedSong,
     recentGame,
     gw2,
     reportedAt: new Date().toISOString(),
     version: REPORT_VERSION,
   };
 
-  if (!report.distro && !report.editor && !report.project && !report.gw2) return null;
+  if (!report.distro && !report.editor && !report.project && !report.gw2 && !report.lastPlayedSong) return null;
   return report;
 }
 

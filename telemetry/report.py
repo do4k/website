@@ -415,13 +415,15 @@ def now_playing(config: dict) -> dict | None:
                 player,
                 "metadata",
                 "--format",
-                "{{title}}\t{{artist}}\t{{album}}\t{{xesam:url}}",
+                "{{status}}\t{{title}}\t{{artist}}\t{{album}}\t{{xesam:url}}",
             ],
             timeout=1.5,
         )
         if not meta:
             continue
-        title, artist, album, url = (meta.split("\t") + ["", "", "", ""])[:4]
+        status, title, artist, album, url = (meta.split("\t") + ["", "", "", "", ""])[:5]
+        if status and status.lower() != "playing":
+            continue
         is_youtube = "youtube" in player.lower() or "music.youtube.com" in url.lower()
         if not is_youtube and ("firefox" in player.lower() or "chrom" in player.lower()):
             is_youtube = youtube_music_sink_active()
@@ -434,6 +436,45 @@ def now_playing(config: dict) -> dict | None:
             "source": "YouTube Music",
         }
     return None
+
+
+def state_directory() -> Path:
+    direct = os.environ.get("STATE_DIRECTORY", "").split(":")[0].strip()
+    if direct:
+        return Path(direct)
+    base = Path(os.environ.get("XDG_STATE_HOME", "") or (Path.home() / ".local" / "state"))
+    return base / "oak-telemetry"
+
+
+def read_state() -> dict:
+    try:
+        data = json.loads((state_directory() / "state.json").read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def write_state(state: dict) -> None:
+    try:
+        directory = state_directory()
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / "state.json"
+        path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        os.chmod(path, 0o600)
+    except OSError:
+        pass
+
+
+def remember_last_song(current: dict | None) -> dict | None:
+    state = read_state()
+    if current and current.get("title"):
+        entry = dict(current)
+        entry["playedAt"] = now_iso()
+        state["lastPlayedSong"] = entry
+        write_state(state)
+        return entry
+    previous = state.get("lastPlayedSong")
+    return previous if isinstance(previous, dict) and previous.get("title") else None
 
 
 def gw2_stats(config: dict) -> dict | None:
@@ -529,6 +570,8 @@ def collect(config: dict) -> dict:
     distro, distro_id = os_release()
     editor, editor_version = detecting_editor(config)
     project, language = detect_project(config)
+    current_song = now_playing(config)
+    last_song = remember_last_song(current_song)
 
     return {
         "host": str(config.get("host") or os.environ.get("OAK_TELEMETRY_HOST") or "desktop")[:32],
@@ -541,7 +584,8 @@ def collect(config: dict) -> dict:
         "editorVersion": editor_version[:40],
         "project": project[:80],
         "language": language[:24],
-        "nowPlaying": now_playing(config),
+        "nowPlaying": current_song,
+        "lastPlayedSong": last_song,
         "recentGame": recent_steam_game(config),
         "gw2": gw2_stats(config),
     }

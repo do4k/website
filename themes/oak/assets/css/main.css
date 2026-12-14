@@ -1590,6 +1590,30 @@ ol {
   color: var(--green);
 }
 
+.now-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.now-media__item {
+  min-width: 0;
+  padding: 1rem 1.35rem;
+  border-right: 1px solid var(--line);
+}
+
+.now-media__item:last-child {
+  border-right: 0;
+}
+
+.now-media .now-tile__label {
+  margin-bottom: 0.55rem;
+}
+
+.now-media .now-tile__value {
+  font-size: 1rem;
+}
+
 .now-gw2 {
   display: block;
   padding: 0.95rem 1.35rem;
@@ -3851,6 +3875,19 @@ body.cheat .hero h1 .grad {
   }
 
   .now-tile:last-child {
+    border-bottom: 0;
+  }
+
+  .now-media {
+    grid-template-columns: 1fr;
+  }
+
+  .now-media__item {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .now-media__item:last-child {
     border-bottom: 0;
   }
 
