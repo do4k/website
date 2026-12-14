@@ -512,6 +512,62 @@
     const link = (href, text) =>
       `<a href="${href}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
 
+    const fmtUptime = (seconds) => {
+      const s = Math.max(0, Number(seconds) || 0);
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      if (d > 0) return `${d}d ${h}h`;
+      if (h > 0) return `${h}h ${m}m`;
+      return `${m}m`;
+    };
+
+    const ago = (iso) => {
+      const then = new Date(iso).getTime();
+      if (!Number.isFinite(then)) return "unknown";
+      const diff = Math.max(0, Date.now() - then);
+      if (diff < 45_000) return "just now";
+      const mins = Math.round(diff / 60_000);
+      if (mins < 60) return `${mins}m ago`;
+      const hours = Math.round(mins / 60);
+      if (hours < 36) return `${hours}h ago`;
+      return `${Math.round(hours / 24)}d ago`;
+    };
+
+    async function fetchTelemetry() {
+      const meta = document.querySelector('meta[name="telemetry-endpoint"]');
+      const endpoint = (meta?.content || "").trim();
+      if (endpoint) {
+        let timer;
+        try {
+          const controller = new AbortController();
+          timer = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(endpoint, {
+            signal: controller.signal,
+            headers: { Accept: "application/json" },
+            cache: "no-store",
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && (data.reportedAt || data.distro || data.editor || data.gw2)) {
+              return { data, snapshot: false };
+            }
+          }
+        } catch (_) {
+          /* fall through to the build snapshot */
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      const node = document.getElementById("now-snapshot");
+      if (node) {
+        try {
+          return { data: JSON.parse(node.textContent), snapshot: true };
+        } catch (_) {}
+      }
+      return null;
+    }
+
     const commands = {
       help() {
         line(`<span class="dim">available commands</span>`);
@@ -519,6 +575,7 @@
         line(`  <span class="ok">projects</span>    selected work`);
         line(`  <span class="ok">stack</span>       things I build with`);
         line(`  <span class="ok">now</span>         what I'm doing right now`);
+        line(`  <span class="ok">telemetry</span>   live desktop and Guild Wars 2 stats`);
         line(`  <span class="ok">writing</span>     latest posts`);
         line(`  <span class="ok">cv</span>          open my CV`);
         line(`  <span class="ok">contact</span>     say hello`);
@@ -549,6 +606,43 @@
         line(`<span class="dim">os</span>        ${escapeHtml(data.now?.distro || "CachyOS Linux")}`);
         line(`<span class="dim">playing</span>   ${escapeHtml(data.now?.game || "Guild Wars 2")}`);
         line(`<span class="dim">source</span>    <a href="/#now">live telemetry →</a>`);
+      },
+      async telemetry() {
+        line(`<span class="dim">fetching telemetry…</span>`);
+        const result = await fetchTelemetry();
+        if (!result) {
+          line(`<span class="err">telemetry unavailable</span>`);
+          return;
+        }
+        const d = result.data || {};
+        const gw2 = d.gw2 && typeof d.gw2 === "object" ? d.gw2 : null;
+        if (!d.reportedAt && !d.distro && !d.editor && !gw2) {
+          line(`<span class="warn">no report yet</span> <span class="dim">· the reporter has not posted a snapshot</span>`);
+          return;
+        }
+
+        line(`<span class="path">desktop</span> <span class="dim">${escapeHtml(d.host || "desktop")}</span>`);
+        line(`  <span class="dim">os</span>        ${escapeHtml(d.distro || "unknown")}${d.desktop ? ` <span class="dim">· ${escapeHtml(d.desktop)}</span>` : ""}`);
+        if (d.uptimeSeconds) line(`  <span class="dim">uptime</span>    ${fmtUptime(d.uptimeSeconds)}`);
+        line(`  <span class="dim">editor</span>    ${escapeHtml(d.editor || "unknown")}${d.project ? ` <span class="dim">· ${escapeHtml(d.project)}</span>` : ""}`);
+        if (d.nowPlaying?.title) {
+          line(`  <span class="dim">playing</span>   ${escapeHtml(d.nowPlaying.title)} <span class="dim">· ${escapeHtml(d.nowPlaying.artist || d.nowPlaying.source || "now playing")}</span>`);
+        } else if (d.recentGame?.name) {
+          line(`  <span class="dim">last game</span> ${escapeHtml(d.recentGame.name)} <span class="dim">· ${escapeHtml(d.recentGame.source || "Steam")}</span>`);
+        }
+        if (gw2 && (gw2.account || gw2.world)) {
+          const bits = [
+            gw2.world,
+            gw2.playtimeSeconds ? fmtUptime(gw2.playtimeSeconds) : "",
+            typeof gw2.legendaryItems === "number" ? `${gw2.legendaryItems} legendary` : "",
+            typeof gw2.fractalLevel === "number" ? `fractal ${gw2.fractalLevel}` : "",
+            typeof gw2.masteryPoints === "number" ? `${gw2.masteryPoints} mastery points` : "",
+          ].filter(Boolean);
+          line(`  <span class="dim">gw2</span>       ${escapeHtml(bits.join(" · "))}`);
+        }
+        const source = result.snapshot ? "cached snapshot" : "live";
+        const stamp = d.reportedAt ? ago(d.reportedAt) : "unknown";
+        line(`  <span class="dim">source</span>    ${source} <span class="dim">· ${escapeHtml(stamp)} ·</span> <a href="/#now">open the panel →</a>`);
       },
       writing() {
         (data.posts || []).slice(0, 3).forEach((p) => {
@@ -608,7 +702,7 @@
       return near.length ? ` <span class="dim">did you mean <span class="ok">${escapeHtml(near[0])}</span>?</span>` : "";
     }
 
-    function run(raw) {
+    async function run(raw) {
       const value = raw.trim();
       line(`${prompt()}${escapeHtml(value)}`);
       if (!value) return;
@@ -616,8 +710,15 @@
       historyIndex = history.length;
       const [cmd, ...rest] = value.split(/\s+/);
       const fn = commands[cmd.toLowerCase()];
-      if (fn) fn(rest.join(" ").toLowerCase());
-      else line(`<span class="err">command not found:</span> ${escapeHtml(cmd)}${suggest(cmd.toLowerCase())}`);
+      if (fn) {
+        try {
+          await fn(rest.join(" ").toLowerCase());
+        } catch (error) {
+          line(`<span class="err">command failed:</span> ${escapeHtml(error?.message || error)}`);
+        }
+      } else {
+        line(`<span class="err">command not found:</span> ${escapeHtml(cmd)}${suggest(cmd.toLowerCase())}`);
+      }
     }
 
     form.addEventListener("submit", (e) => {
