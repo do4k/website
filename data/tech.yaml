@@ -51,4 +51,4 @@
 
 - name: "Daily Linux"
   icon: "monitor"
-  items: ["CachyOS", "Arch", "Kubuntu", "KDE Plasma", "Wayland", "Steam", "Guild Wars 2", "Endless Online", "Logitech G", "Corsair iCUE"]
+  items: ["CachyOS", "SteamOS (Steam Deck)"]
