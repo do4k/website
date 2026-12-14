@@ -522,6 +522,19 @@
       return `${m}m`;
     };
 
+    const fmtBytes = (bytes) => {
+      const n = Math.max(0, Number(bytes) || 0);
+      const units = ["B", "KB", "MB", "GB", "TB"];
+      let value = n;
+      let unit = 0;
+      while (value >= 1024 && unit < units.length - 1) {
+        value /= 1024;
+        unit += 1;
+      }
+      const digits = unit === 0 ? 0 : value >= 100 ? 0 : 1;
+      return `${value.toFixed(digits)} ${units[unit]}`;
+    };
+
     const ago = (iso) => {
       const then = new Date(iso).getTime();
       if (!Number.isFinite(then)) return "unknown";
@@ -648,6 +661,15 @@
             typeof gw2.masteryPoints === "number" ? `${gw2.masteryPoints} mastery points` : "",
           ].filter(Boolean);
           line(`  <span class="dim">gw2</span>       ${escapeHtml(bits.join(" · "))}`);
+        }
+        if (d.nas?.host) {
+          const load = Number(d.nas.load1 || 0).toFixed(2);
+          const temp = Number(d.nas.temperatureC || 0).toFixed(1);
+          line(`  <span class="dim">nas</span>       ${escapeHtml(d.nas.host)} <span class="dim">· ${fmtUptime(d.nas.uptimeSeconds)} · load ${load} · ${temp}°C</span>`);
+        }
+        if (d.immich?.photos) {
+          const last = d.immich.lastUploadAt ? ` · last upload ${ago(d.immich.lastUploadAt)}` : "";
+          line(`  <span class="dim">immich</span>    ${Number(d.immich.photos).toLocaleString("en-GB")} photos · ${Number(d.immich.videos || 0).toLocaleString("en-GB")} videos · ${fmtBytes(d.immich.usageBytes)}${last}`);
         }
         const source = result.snapshot ? "cached snapshot" : "live";
         const stamp = d.reportedAt ? ago(d.reportedAt) : "unknown";

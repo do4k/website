@@ -125,6 +125,8 @@
     const recentGame = d.recentGame && typeof d.recentGame === "object" ? d.recentGame : null;
     const steam = d.steam && typeof d.steam === "object" ? d.steam : null;
     const gw2 = d.gw2 && typeof d.gw2 === "object" ? d.gw2 : null;
+    const nas = d.nas && typeof d.nas === "object" ? d.nas : null;
+    const immich = d.immich && typeof d.immich === "object" ? d.immich : null;
     return {
       distro: d.distro || "",
       kernel: d.kernel || "",
@@ -139,6 +141,8 @@
       recentGame,
       steam,
       gw2,
+      nas,
+      immich,
       reportedAt: d.reportedAt || d.updatedAt || "",
       stale: Boolean(d.stale),
     };
@@ -260,6 +264,65 @@
       .join("");
   }
 
+  function renderNas(nas) {
+    const block = panel.querySelector("[data-nas]");
+    if (!block) return;
+    if (!nas || !nas.host) {
+      block.hidden = true;
+      return;
+    }
+    block.hidden = false;
+    const set = (field, value) => {
+      const el = block.querySelector(`[data-nas-field="${field}"]`);
+      if (el) el.textContent = value;
+    };
+    set("host", nas.host);
+    set("uptime", fmtDuration(nas.uptimeSeconds));
+    set("load", [nas.load1, nas.load5, nas.load15].map((v) => Number(v || 0).toFixed(2)).join(" "));
+    set("memory", `${fmtBytes(nas.memoryUsedBytes)} / ${fmtBytes(nas.memoryTotalBytes)}`);
+    set("temp", `${Number(nas.temperatureC || 0).toFixed(1)}°C`);
+    const tempStat = block.querySelector('[data-nas-stat="temp"]');
+    if (tempStat) tempStat.hidden = !Number(nas.temperatureC);
+  }
+
+  function renderImmich(immich) {
+    const block = panel.querySelector("[data-immich]");
+    if (!block) return;
+    if (!immich || (!immich.version && !immich.photos && !immich.videos)) {
+      block.hidden = true;
+      return;
+    }
+    block.hidden = false;
+    const set = (field, value) => {
+      const el = block.querySelector(`[data-immich-field="${field}"]`);
+      if (el) el.textContent = value;
+    };
+    set("version", immich.version || "");
+    const disk = block.querySelector('[data-immich-field="disk"]');
+    if (disk) {
+      if (immich.diskFreeBytes) {
+        disk.textContent = `${fmtBytes(immich.diskFreeBytes)} free`;
+        disk.title = `${fmtBytes(immich.diskUsedBytes)} used of ${fmtBytes(immich.diskSizeBytes)}`;
+      } else {
+        disk.textContent = "";
+        disk.title = "";
+      }
+    }
+    set("photos", Number(immich.photos || 0).toLocaleString("en-GB"));
+    set("videos", Number(immich.videos || 0).toLocaleString("en-GB"));
+    set("usage", fmtBytes(immich.usageBytes));
+    const lastUpload = block.querySelector('[data-immich-stat="lastUpload"]');
+    if (lastUpload) {
+      const field = lastUpload.querySelector('[data-immich-field="lastUpload"]');
+      if (immich.lastUploadAt) {
+        lastUpload.hidden = false;
+        if (field) field.textContent = ago(immich.lastUploadAt);
+      } else {
+        lastUpload.hidden = true;
+      }
+    }
+  }
+
   function render(data) {
     latest = data;
 
@@ -293,6 +356,8 @@
     renderLastGame(data.recentGame);
     renderSteam(data.steam);
     renderGw2(data.gw2);
+    renderNas(data.nas);
+    renderImmich(data.immich);
 
     const reported = data.reportedAt ? new Date(data.reportedAt) : null;
     const age = reported ? Date.now() - reported.getTime() : Infinity;

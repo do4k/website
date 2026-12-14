@@ -19,5 +19,15 @@
   },
   "youtube_music": {
     "now_playing_file": "~/.config/oak-telemetry/now-playing.json"
+  },
+  "nas": {
+    "host": "nas",
+    "user": "",
+    "port": 22,
+    "ssh_key": "~/.ssh/oak_nas_ed25519"
+  },
+  "immich": {
+    "url": "http://nas:2283",
+    "api_key": ""
   }
 }

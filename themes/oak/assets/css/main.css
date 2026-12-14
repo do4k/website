@@ -1576,6 +1576,22 @@ ol {
   background: none;
 }
 
+.nas-block {
+  padding: 1.1rem 1.35rem;
+}
+
+.nas-block + .nas-block {
+  border-top: 1px solid var(--line);
+}
+
+.nas-block[hidden] {
+  display: none;
+}
+
+.nas-block .now-gw2__brand {
+  margin-bottom: 0.65rem;
+}
+
 .steam-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4018,6 +4034,10 @@ body.cheat .hero h1 .grad {
   }
 
   .steam-recent {
+    padding-inline: 1rem;
+  }
+
+  .nas-block {
     padding-inline: 1rem;
   }
 

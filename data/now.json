@@ -46,5 +46,27 @@
         "playedAt": "2026-12-12T10:57:20Z"
       }
     ]
+  },
+  "nas": {
+    "host": "DanNAS",
+    "uptimeSeconds": 524170,
+    "load1": 0.3,
+    "load5": 0.37,
+    "load15": 0.36,
+    "memoryTotalBytes": 8059027456,
+    "memoryUsedBytes": 4255817728,
+    "memoryAvailableBytes": 3803209728,
+    "temperatureC": 27.8
+  },
+  "immich": {
+    "version": "v3.4.1",
+    "photos": 4135,
+    "videos": 483,
+    "usageBytes": 104640200075,
+    "diskSizeBytes": 3920558678016,
+    "diskUsedBytes": 273272508416,
+    "diskFreeBytes": 3647269392384,
+    "diskUsagePercent": 6.97,
+    "lastUploadAt": "2026-12-14T13:32:40.085Z"
   }
 }

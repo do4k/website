@@ -60,6 +60,30 @@ export interface Gw2Stats {
   goldCoins?: number;
 }
 
+export interface NasStats {
+  host: string;
+  uptimeSeconds: number;
+  load1: number;
+  load5: number;
+  load15: number;
+  memoryTotalBytes: number;
+  memoryUsedBytes: number;
+  memoryAvailableBytes: number;
+  temperatureC: number;
+}
+
+export interface ImmichStats {
+  version: string;
+  photos: number;
+  videos: number;
+  usageBytes: number;
+  diskSizeBytes?: number;
+  diskUsedBytes?: number;
+  diskFreeBytes?: number;
+  diskUsagePercent?: number;
+  lastUploadAt?: string;
+}
+
 export interface Report {
   host: string;
   distro: string;
@@ -76,6 +100,8 @@ export interface Report {
   recentGame: RecentGame | null;
   steam: SteamStats | null;
   gw2: Gw2Stats | null;
+  nas: NasStats | null;
+  immich: ImmichStats | null;
   reportedAt: string;
   version: number;
 }
@@ -119,6 +145,12 @@ export function cleanNumber(value: unknown, max: number): number {
   const n = typeof value === "number" ? value : Number(value);
   if (!Number.isFinite(n) || n < 0) return 0;
   return Math.min(Math.round(n), max);
+}
+
+export function cleanFloat(value: unknown, max: number): number {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return Math.min(Math.round(n * 100) / 100, max);
 }
 
 /** Constant-time-ish comparison for the bearer token. */
@@ -236,6 +268,51 @@ export function sanitiseReport(input: unknown): Report | null {
     }
   }
 
+  const nasRaw = body.nas;
+  let nas: NasStats | null = null;
+  if (nasRaw && typeof nasRaw === "object") {
+    const n = nasRaw as Record<string, unknown>;
+    const host = clean(n.host, 80);
+    const uptimeSeconds = cleanNumber(n.uptimeSeconds, 60 * 60 * 24 * 365 * 20);
+    const memoryTotalBytes = cleanNumber(n.memoryTotalBytes, 1_000_000_000_000_000);
+    if (host || uptimeSeconds || memoryTotalBytes) {
+      nas = {
+        host,
+        uptimeSeconds,
+        load1: cleanFloat(n.load1, 10_000),
+        load5: cleanFloat(n.load5, 10_000),
+        load15: cleanFloat(n.load15, 10_000),
+        memoryTotalBytes,
+        memoryUsedBytes: cleanNumber(n.memoryUsedBytes, 1_000_000_000_000_000),
+        memoryAvailableBytes: cleanNumber(n.memoryAvailableBytes, 1_000_000_000_000_000),
+        temperatureC: cleanFloat(n.temperatureC, 200),
+      };
+    }
+  }
+
+  const immichRaw = body.immich;
+  let immich: ImmichStats | null = null;
+  if (immichRaw && typeof immichRaw === "object") {
+    const im = immichRaw as Record<string, unknown>;
+    const version = clean(im.version, 40);
+    const photos = cleanNumber(im.photos, 10_000_000);
+    const videos = cleanNumber(im.videos, 10_000_000);
+    const usageBytes = cleanNumber(im.usageBytes, 1_000_000_000_000_000);
+    if (version || photos || videos) {
+      immich = {
+        version,
+        photos,
+        videos,
+        usageBytes,
+        diskSizeBytes: cleanNumber(im.diskSizeBytes, 1_000_000_000_000_000) || undefined,
+        diskUsedBytes: cleanNumber(im.diskUsedBytes, 1_000_000_000_000_000) || undefined,
+        diskFreeBytes: cleanNumber(im.diskFreeBytes, 1_000_000_000_000_000) || undefined,
+        diskUsagePercent: cleanFloat(im.diskUsagePercent, 100),
+        lastUploadAt: isoOrEmpty(im.lastUploadAt) || undefined,
+      };
+    }
+  }
+
   const report: Report = {
     host: clean(body.host) || "desktop",
     distro: clean(body.distro),
@@ -252,11 +329,13 @@ export function sanitiseReport(input: unknown): Report | null {
     recentGame,
     steam,
     gw2,
+    nas,
+    immich,
     reportedAt: new Date().toISOString(),
     version: REPORT_VERSION,
   };
 
-  if (!report.distro && !report.editor && !report.project && !report.gw2 && !report.lastPlayedSong && !report.steam) return null;
+  if (!report.distro && !report.editor && !report.project && !report.gw2 && !report.lastPlayedSong && !report.steam && !report.nas && !report.immich) return null;
   return report;
 }
 

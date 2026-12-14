@@ -41,8 +41,8 @@ A hand-written [Hugo](https://gohugo.io/) theme called **Oak**, deployed on Clou
 
 The "live from my desktop" panel is real. A small dependency-free Python reporter runs as a systemd user timer, collects a deliberately narrow snapshot, and posts it to a Cloudflare Pages Function. The function validates a bearer token and writes the payload to KV. The site reads it back through a cached, read-only endpoint.
 
-**What it sends:** distro, kernel, desktop environment, uptime, editor, current project and language, optionally the currently playing track, the last played song, Steam library stats (installed games, library size, recent games), and a small Guild Wars 2 summary: account name, world, playtime, WvW rank, fractal level, mastery points, legendary items, characters and gold.
+**What it sends:** distro, kernel, desktop environment, uptime, editor, current project and language, optionally the currently playing track, the last played song, the latest Steam game, Steam library stats (installed games, library size, recent games), a small Guild Wars 2 summary (account name, world, playtime, WvW rank, fractal level, mastery points, legendary items, characters and gold), NAS hardware stats (uptime, load, memory, temperature) and Immich totals (photos, videos, storage, last upload).
 
-**What it never sends:** IP addresses, hostnames, window titles, shell history, files, or anything identifying other people. The Guild Wars 2 API key stays on the desktop and is never sent to the site. The reporter token is a Cloudflare secret, not a value in the repository.
+**What it never sends:** IP addresses, hostnames, window titles, shell history, files, or anything identifying other people. The Guild Wars 2 API key, NAS SSH key and Immich API key stay on the desktop and are never sent to the site. The reporter token is a Cloudflare secret, not a value in the repository.
 
 The whole pipeline (reporter, function and mock server) lives in the [`telemetry/`](https://github.com/do4k/website/tree/main/telemetry) directory of the site repository.

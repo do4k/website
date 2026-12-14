@@ -26,6 +26,8 @@ If the API is unreachable, the site falls back to the build-time snapshot in `da
 | `recentGame` | Path of Exile 2 | most recent `LastPlayed` in Steam's app manifests |
 | `steam` | installed games, library size, recent games | local Steam manifests; no key required |
 | `gw2` | account, world, playtime, WvW rank, fractal, mastery points, legendary items, characters, gold | optional; requires a GW2 API key with `account`, `characters`, `wallet` and `unlocks` scopes |
+| `nas` | host, uptime, load, memory, temperature | optional; SSH key auth to the NAS |
+| `immich` | version, photos, videos, usage, disk, last upload | optional; read-only Immich API key |
 | `reportedAt` | server timestamp | set by the function, not the client |
 
 **Never sent:** hostname, username, IP address, file paths, window titles, shell history, browser history, Steam credentials, the Guild Wars 2 API key, or any other person's data. `host` is a static label from your config (default `"desktop"`).
@@ -172,7 +174,30 @@ The reporter calls the official Guild Wars 2 API on each run and sends only a su
 
 If a scope is missing, the related field is omitted. You can check what a key is allowed to read with the `/v2/tokeninfo` endpoint.
 
-## 6. Local development
+## 6. NAS and Immich
+
+Optional. The reporter can read basic hardware stats from an SSH-accessible NAS and aggregate library stats from Immich.
+
+```json
+"nas": {
+  "host": "nas",
+  "user": "dan",
+  "port": 2424,
+  "ssh_key": "~/.ssh/oak_nas_ed25519"
+},
+"immich": {
+  "url": "http://nas:2283",
+  "api_key": "..."
+}
+```
+
+**NAS:** SSH key authentication is required, so the timer never needs a password. The reporter runs a small read-only command for uptime, load average, memory and thermal temperature. No files are read and no shell access is stored.
+
+**Immich:** create a read-only API key with `asset.read`, `asset.statistics`, `server.about` and `server.storage`. `server.statistics` is admin-only and optional; without it the photo and video counts are scoped to the API key's user. The reporter sends only aggregate counts, library usage, disk free space, Immich version and the latest upload time. It never sends thumbnails, filenames, albums, people or user names.
+
+The NAS SSH key and Immich API key stay on the desktop and are never sent to Cloudflare or the browser.
+
+## 7. Local development
 
 Two options.
 
@@ -207,7 +232,7 @@ npx wrangler pages dev public --kv TELEMETRY
 
 (The site must be built into `public/` first.)
 
-## 7. Endpoint contract
+## 8. Endpoint contract
 
 ### `POST /api/report`
 
@@ -250,7 +275,7 @@ Public, read-only, cached for 30 seconds at the edge.
 
 `stale` becomes `true` after 20 minutes without a report. The UI then dims the live dot and shows "last seen …".
 
-## 8. Security notes
+## 9. Security notes
 
 - The write token is a Pages secret; it is not in this repository and never logged by the reporter.
 - Tokens are compared in constant time in the function.

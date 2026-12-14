@@ -20,6 +20,7 @@
 
       <div class="now-tabs" role="tablist" aria-label="Telemetry sections">
         <button class="now-tab" type="button" role="tab" id="tab-hardware" aria-controls="panel-hardware" aria-selected="true" data-tab="hardware">hardware</button>
+        <button class="now-tab" type="button" role="tab" id="tab-nas" aria-controls="panel-nas" aria-selected="false" tabindex="-1" data-tab="nas">nas</button>
         <button class="now-tab" type="button" role="tab" id="tab-steam" aria-controls="panel-steam" aria-selected="false" tabindex="-1" data-tab="steam">steam</button>
         <button class="now-tab" type="button" role="tab" id="tab-gw2" aria-controls="panel-gw2" aria-selected="false" tabindex="-1" data-tab="gw2">guild wars 2</button>
         <button class="now-tab" type="button" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" tabindex="-1" data-tab="music">music</button>
@@ -49,6 +50,36 @@
             <div class="now-tile__label">{{ partial "icon.html" (dict "name" "terminal" "size" 13) }} in the editor</div>
             <div class="now-tile__value">{{ $now.editor | default "OpenCode" }}</div>
             <div class="now-tile__meta">{{ $now.project | default "building something" }}{{ with $now.language }} · {{ . }}{{ end }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="now-tab-panel" id="panel-nas" role="tabpanel" aria-labelledby="tab-nas" data-tab-panel="nas" hidden>
+        <div class="nas-block" data-nas hidden>
+          <div class="now-gw2__brand">
+            {{ partial "icon.html" (dict "name" "database" "size" 14) }}
+            <span>DanNAS</span>
+            <b data-nas-field="host"></b>
+          </div>
+          <div class="now-gw2__stats">
+            <div data-nas-stat="uptime"><small>uptime</small><b data-nas-field="uptime"></b></div>
+            <div data-nas-stat="load"><small>load</small><b data-nas-field="load"></b></div>
+            <div data-nas-stat="memory"><small>memory</small><b data-nas-field="memory"></b></div>
+            <div data-nas-stat="temp"><small>temperature</small><b data-nas-field="temp"></b></div>
+          </div>
+        </div>
+        <div class="nas-block" data-immich hidden>
+          <div class="now-gw2__brand">
+            {{ partial "icon.html" (dict "name" "cloud" "size" 14) }}
+            <span>Immich</span>
+            <b data-immich-field="version"></b>
+            <b data-immich-field="disk"></b>
+          </div>
+          <div class="now-gw2__stats">
+            <div data-immich-stat="photos"><small>photos</small><b data-immich-field="photos"></b></div>
+            <div data-immich-stat="videos"><small>videos</small><b data-immich-field="videos"></b></div>
+            <div data-immich-stat="usage"><small>library</small><b data-immich-field="usage"></b></div>
+            <div data-immich-stat="lastUpload"><small>last upload</small><b data-immich-field="lastUpload"></b></div>
           </div>
         </div>
       </div>
@@ -124,7 +155,7 @@
       <div class="capability" data-reveal>
         <div class="capability__icon">{{ partial "icon.html" (dict "name" "shield" "size" 20) }}</div>
         <h3>What leaves the machine</h3>
-        <p>Distro, kernel, desktop, uptime, editor, an optional now-playing track, the last played song, the last played Steam game, Steam library stats (installed games, library size, recent games), and a small Guild Wars 2 summary: account, world, playtime, WvW rank, fractal level, mastery points, legendary items, characters and gold. The GW2 API key stays on the desktop. No window titles, no shell history, no files, no IP addresses.</p>
+        <p>Distro, kernel, desktop, uptime, editor, an optional now-playing track, the last played song, the latest Steam game, Steam library stats (installed games, library size, recent games), a small Guild Wars 2 summary (account, world, playtime, WvW rank, fractal level, mastery points, legendary items, characters and gold), NAS hardware stats (uptime, load, memory, temperature) and Immich totals (photos, videos, library size, disk free, last upload). The GW2 API key, NAS SSH key and Immich API key stay on the desktop. No window titles, no shell history, no files, no IP addresses.</p>
       </div>
       <div class="capability" data-reveal style="--delay:80ms">
         <div class="capability__icon">{{ partial "icon.html" (dict "name" "code" "size" 20) }}</div>

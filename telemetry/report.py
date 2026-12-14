@@ -625,6 +625,138 @@ def gw2_stats(config: dict) -> dict | None:
     return result
 
 
+def nas_stats(config: dict) -> dict | None:
+    """Read a few hardware stats from the UGREEN NAS over SSH."""
+    nas = config.get("nas") if isinstance(config.get("nas"), dict) else {}
+    host = str(nas.get("host") or "").strip()
+    if not host:
+        return None
+    user = str(nas.get("user") or "").strip()
+    key = str(nas.get("ssh_key") or "").strip()
+
+    args = [
+        "ssh",
+        "-o", "BatchMode=yes",
+        "-o", "StrictHostKeyChecking=accept-new",
+        "-o", "ConnectTimeout=5",
+        "-o", "LogLevel=ERROR",
+    ]
+    if nas.get("port"):
+        args += ["-p", str(nas["port"])]
+    if key:
+        args += ["-i", str(Path(key).expanduser())]
+    args.append(f"{user}@{host}" if user else host)
+    args.append(
+        "hostname; cut -d. -f1 /proc/uptime; cut -d' ' -f1-3 /proc/loadavg; "
+        "free -b | grep '^Mem:'; cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null"
+    )
+
+    output = run(args, timeout=12)
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    if len(lines) < 4:
+        return None
+
+    try:
+        mem_index = next((i for i, line in enumerate(lines) if line.startswith("Mem:")), -1)
+        mem = lines[mem_index].split() if mem_index >= 0 else []
+        load = lines[2].split()
+        temperature = 0.0
+        for line in lines[mem_index + 1 :] if mem_index >= 0 else []:
+            if line.isdigit():
+                temperature = round(int(line) / 1000.0, 1)
+                break
+        return {
+            "host": lines[0][:80],
+            "uptimeSeconds": int(float(lines[1])),
+            "load1": float(load[0]) if len(load) > 0 else 0.0,
+            "load5": float(load[1]) if len(load) > 1 else 0.0,
+            "load15": float(load[2]) if len(load) > 2 else 0.0,
+            "memoryTotalBytes": int(mem[1]) if len(mem) > 1 else 0,
+            "memoryUsedBytes": int(mem[2]) if len(mem) > 2 else 0,
+            "memoryAvailableBytes": int(mem[6]) if len(mem) > 6 else 0,
+            "temperatureC": temperature,
+        }
+    except (ValueError, IndexError):
+        return None
+
+
+def immich_stats(config: dict) -> dict | None:
+    """Aggregate library statistics from a self-hosted Immich instance."""
+    immich = config.get("immich") if isinstance(config.get("immich"), dict) else {}
+    base = str(immich.get("url") or "").rstrip("/")
+    key = str(immich.get("api_key") or "").strip()
+    if not base or not key:
+        return None
+
+    headers = {
+        "x-api-key": key,
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "User-Agent": f"oak-telemetry/{VERSION}",
+    }
+
+    def call(method: str, path: str, body=None):
+        data = json.dumps(body).encode("utf-8") if body is not None else None
+        request = urllib.request.Request(base + path, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(request, timeout=12) as response:
+                return response.status, json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            return error.code, None
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+            return None, None
+
+    _, about = call("GET", "/api/server/about")
+    _, stats = call("GET", "/api/server/statistics")
+    _, storage = call("GET", "/api/server/storage")
+
+    if not isinstance(stats, dict):
+        _, asset_stats = call("GET", "/api/assets/statistics")
+        if isinstance(asset_stats, dict):
+            stats = {
+                "photos": asset_stats.get("images"),
+                "videos": asset_stats.get("videos"),
+            }
+
+    _, search = call(
+        "POST",
+        "/api/search/metadata",
+        {"page": 1, "size": 1, "order": "desc", "withExif": False},
+    )
+
+    def as_int(value) -> int:
+        try:
+            return max(0, int(value))
+        except (TypeError, ValueError):
+            return 0
+
+    version = str(about.get("version", ""))[:40] if isinstance(about, dict) else ""
+    photos = as_int(stats.get("photos")) if isinstance(stats, dict) else 0
+    videos = as_int(stats.get("videos")) if isinstance(stats, dict) else 0
+    usage = as_int(stats.get("usage")) if isinstance(stats, dict) else 0
+
+    result = {
+        "version": version,
+        "photos": photos,
+        "videos": videos,
+        "usageBytes": usage,
+    }
+    if isinstance(storage, dict):
+        result["diskSizeBytes"] = as_int(storage.get("diskSizeRaw"))
+        result["diskUsedBytes"] = as_int(storage.get("diskUseRaw"))
+        result["diskFreeBytes"] = as_int(storage.get("diskAvailableRaw"))
+        result["diskUsagePercent"] = float(storage.get("diskUsagePercentage") or 0)
+    if isinstance(search, dict):
+        assets = search.get("assets")
+        items = assets.get("items") if isinstance(assets, dict) else None
+        if isinstance(items, list) and items and isinstance(items[0], dict):
+            result["lastUploadAt"] = str(items[0].get("createdAt") or "")[:40]
+
+    if not version and not photos and not videos and not result.get("lastUploadAt"):
+        return None
+    return result
+
+
 def collect(config: dict) -> dict:
     distro, distro_id = os_release()
     editor, editor_version = detecting_editor(config)
@@ -648,6 +780,8 @@ def collect(config: dict) -> dict:
         "recentGame": recent_steam_game(config),
         "steam": steam_library_stats(),
         "gw2": gw2_stats(config),
+        "nas": nas_stats(config),
+        "immich": immich_stats(config),
     }
 
 
