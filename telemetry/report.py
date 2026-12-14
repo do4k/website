@@ -436,6 +436,77 @@ def now_playing(config: dict) -> dict | None:
     return None
 
 
+def gw2_stats(config: dict) -> dict | None:
+    """Small Guild Wars 2 summary via the official API.
+
+    The key is read from the local config or GW2_API_KEY and never leaves the
+    reporter. Only the summary below is sent to the site.
+    """
+    gw2 = config.get("gw2") if isinstance(config.get("gw2"), dict) else {}
+    key = str(gw2.get("api_key") or os.environ.get("GW2_API_KEY") or "").strip()
+    if not key:
+        return None
+
+    base = "https://api.guildwars2.com"
+    headers = {
+        "Authorization": f"Bearer {key}",
+        "Accept": "application/json",
+        "User-Agent": f"oak-telemetry/{VERSION}",
+    }
+
+    def get(path: str):
+        request = urllib.request.Request(base + path, headers=headers, method="GET")
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                if response.status != 200:
+                    return response.status, None
+                return 200, json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            return error.code, None
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+            return None, None
+
+    def as_int(value) -> int:
+        try:
+            return max(0, int(value))
+        except (TypeError, ValueError):
+            return 0
+
+    status, account = get("/v2/account")
+    if status != 200 or not isinstance(account, dict):
+        return None
+
+    result = {
+        "account": str(account.get("name", ""))[:60],
+        "world": "",
+        "wvwRank": as_int(account.get("wvw_rank")),
+        "fractalLevel": as_int(account.get("fractal_level")),
+    }
+
+    world_id = account.get("world")
+    if isinstance(world_id, int) and world_id > 0:
+        status, world = get(f"/v2/worlds/{world_id}")
+        if status == 200 and isinstance(world, dict):
+            result["world"] = str(world.get("name", ""))[:60]
+
+    status, characters = get("/v2/characters")
+    if status == 200 and isinstance(characters, list):
+        result["characters"] = len(characters)
+
+    status, wallet = get("/v2/account/wallet")
+    if status == 200 and isinstance(wallet, list):
+        for currency in wallet:
+            if isinstance(currency, dict) and currency.get("id") == 1:
+                coins = currency.get("value")
+                if isinstance(coins, int) and coins >= 0:
+                    result["goldCoins"] = coins
+                break
+
+    if not result["account"] and not result["world"]:
+        return None
+    return result
+
+
 def collect(config: dict) -> dict:
     distro, distro_id = os_release()
     editor, editor_version = detecting_editor(config)
@@ -454,6 +525,7 @@ def collect(config: dict) -> dict:
         "language": language[:24],
         "nowPlaying": now_playing(config),
         "recentGame": recent_steam_game(config),
+        "gw2": gw2_stats(config),
     }
 
 

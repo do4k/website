@@ -14,6 +14,9 @@
     "api_key": "",
     "steam_id": ""
   },
+  "gw2": {
+    "api_key": ""
+  },
   "youtube_music": {
     "now_playing_file": "~/.config/oak-telemetry/now-playing.json"
   }

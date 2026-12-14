@@ -14,6 +14,14 @@
     "source": "Steam",
     "playedAt": null
   },
+  "gw2": {
+    "account": "DanDecrypted.5896",
+    "world": "Gandara",
+    "wvwRank": 853,
+    "fractalLevel": 100,
+    "characters": 23,
+    "goldCoins": 2098157
+  },
   "reportedAt": "2026-12-14T12:00:00Z",
   "stale": true
 }

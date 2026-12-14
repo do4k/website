@@ -23,6 +23,15 @@
     return `${m}m`;
   };
 
+  const fmtGold = (coins) => {
+    const n = Math.max(0, Number(coins) || 0);
+    if (n === 0) return "0c";
+    const g = Math.floor(n / 10000);
+    const s = Math.floor((n % 10000) / 100);
+    const c = n % 100;
+    return `${g.toLocaleString("en-GB")}g ${s}s ${c}c`;
+  };
+
   const ago = (iso) => {
     const then = new Date(iso).getTime();
     if (!Number.isFinite(then)) return "unknown";
@@ -57,6 +66,7 @@
     const d = raw && typeof raw === "object" ? raw : {};
     const nowPlaying = d.nowPlaying && typeof d.nowPlaying === "object" ? d.nowPlaying : null;
     const recentGame = d.recentGame && typeof d.recentGame === "object" ? d.recentGame : null;
+    const gw2 = d.gw2 && typeof d.gw2 === "object" ? d.gw2 : null;
     return {
       distro: d.distro || "",
       kernel: d.kernel || "",
@@ -68,9 +78,37 @@
       language: d.language || "",
       nowPlaying,
       recentGame,
+      gw2,
       reportedAt: d.reportedAt || d.updatedAt || "",
       stale: Boolean(d.stale),
     };
+  }
+
+  function renderGw2(gw2) {
+    const wrap = panel.querySelector("[data-gw2]");
+    if (!wrap) return;
+
+    const hasData = gw2 && (gw2.account || gw2.world);
+    wrap.hidden = !hasData;
+    if (!hasData) return;
+
+    const account = wrap.querySelector('[data-gw2-field="account"]');
+    if (account) account.textContent = gw2.account || "";
+
+    const setStat = (name, value) => {
+      const el = wrap.querySelector(`[data-gw2-stat="${name}"]`);
+      if (!el) return;
+      const text = value === undefined || value === null || value === "" ? "" : String(value);
+      el.hidden = !text;
+      const target = el.querySelector("b");
+      if (target) target.textContent = text;
+    };
+
+    setStat("world", gw2.world);
+    setStat("wvwRank", gw2.wvwRank);
+    setStat("fractalLevel", gw2.fractalLevel);
+    setStat("characters", gw2.characters);
+    setStat("gold", typeof gw2.goldCoins === "number" ? fmtGold(gw2.goldCoins) : null);
   }
 
   function render(data) {
@@ -109,6 +147,8 @@
 
     const playingLabel = panel.querySelector('[data-now-label="playing"]');
     if (playingLabel) playingLabel.textContent = playing && playing.title ? "now playing" : "last played";
+
+    renderGw2(data.gw2);
 
     const reported = data.reportedAt ? new Date(data.reportedAt) : null;
     const age = reported ? Date.now() - reported.getTime() : Infinity;

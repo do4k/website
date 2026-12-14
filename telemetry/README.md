@@ -23,9 +23,10 @@ If the API is unreachable, the site falls back to the build-time snapshot in `da
 | `project`, `language` | Open G Hub, Rust | inferred from the OpenCode process cwd and its manifest |
 | `nowPlaying` | title, artist, source | optional; `playerctl` or a JSON file |
 | `recentGame` | Path of Exile 2 | most recent `LastPlayed` in Steam's app manifests |
+| `gw2` | account, world, WvW rank, fractal, characters, gold | optional; requires a GW2 API key with `account`, `characters` and `wallet` scopes |
 | `reportedAt` | server timestamp | set by the function, not the client |
 
-**Never sent:** hostname, username, IP address, file paths, window titles, shell history, browser history, Steam credentials, or any other person's data. `host` is a static label from your config (default `"desktop"`).
+**Never sent:** hostname, username, IP address, file paths, window titles, shell history, browser history, Steam credentials, the Guild Wars 2 API key, or any other person's data. `host` is a static label from your config (default `"desktop"`).
 
 The read endpoint is public because the data is public by design. The write endpoint requires a bearer token stored as a Cloudflare secret.
 
@@ -147,7 +148,25 @@ There is no public listening-history API, so the reporter supports two local sou
 
 If neither source has a track, the site shows the most recent Steam game instead. The panel never invents a "now playing".
 
-## 5. Local development
+## 5. Guild Wars 2
+
+Optional. Create an API key at [account.arena.net/applications](https://account.arena.net/applications) with the `account`, `characters` and `wallet` scopes.
+
+Add it to `~/.config/oak-telemetry/config.json`:
+
+```json
+"gw2": {
+  "api_key": "your-key"
+}
+```
+
+Or set `GW2_API_KEY` in the environment.
+
+The reporter calls the official Guild Wars 2 API on each run and sends only a summary: account name, world, WvW rank, fractal level, character count and coin balance. The key stays on the desktop, is never sent to Cloudflare, and the browser never calls the GW2 API directly.
+
+If a scope is missing, the related field is omitted. You can check what a key is allowed to read with the `/v2/tokeninfo` endpoint.
+
+## 6. Local development
 
 Two options.
 
@@ -182,7 +201,7 @@ npx wrangler pages dev public --kv TELEMETRY
 
 (The site must be built into `public/` first.)
 
-## 6. Endpoint contract
+## 7. Endpoint contract
 
 ### `POST /api/report`
 
@@ -215,6 +234,7 @@ Public, read-only, cached for 30 seconds at the edge.
   "language": "Rust",
   "nowPlaying": null,
   "recentGame": { "name": "Path of Exile 2", "source": "Steam", "playedAt": "…" },
+  "gw2": { "account": "…", "world": "Gandara", "wvwRank": 853, "fractalLevel": 100, "characters": 23, "goldCoins": 2098157 },
   "reportedAt": "2026-12-14T14:47:47Z",
   "stale": false,
   "version": 1
@@ -223,7 +243,7 @@ Public, read-only, cached for 30 seconds at the edge.
 
 `stale` becomes `true` after 20 minutes without a report. The UI then dims the live dot and shows "last seen …".
 
-## 7. Security notes
+## 8. Security notes
 
 - The write token is a Pages secret; it is not in this repository and never logged by the reporter.
 - Tokens are compared in constant time in the function.

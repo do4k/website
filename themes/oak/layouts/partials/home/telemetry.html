@@ -44,6 +44,21 @@
         </div>
       </div>
 
+      <div class="now-gw2" data-gw2 hidden aria-label="Guild Wars 2 telemetry">
+        <div class="now-gw2__brand">
+          {{ partial "icon.html" (dict "name" "gamepad" "size" 14) }}
+          <span>Guild Wars 2</span>
+          <b data-gw2-field="account"></b>
+        </div>
+        <div class="now-gw2__stats">
+          <div data-gw2-stat="world"><small>world</small><b data-gw2-field="world"></b></div>
+          <div data-gw2-stat="wvwRank"><small>WvW rank</small><b data-gw2-field="wvwRank"></b></div>
+          <div data-gw2-stat="fractalLevel"><small>fractal</small><b data-gw2-field="fractalLevel"></b></div>
+          <div data-gw2-stat="characters"><small>characters</small><b data-gw2-field="characters"></b></div>
+          <div data-gw2-stat="gold"><small>gold</small><b data-gw2-field="gold"></b></div>
+        </div>
+      </div>
+
       <div class="now-panel__foot">
         <div class="flow" aria-label="Telemetry architecture">
           <span>reporter</span><b>→</b><span>POST /api/report</span><b>→</b><span>KV</span><b>→</b><span>GET /api/now</span><b>→</b><span>you</span>
@@ -56,7 +71,7 @@
       <div class="capability" data-reveal>
         <div class="capability__icon">{{ partial "icon.html" (dict "name" "shield" "size" 20) }}</div>
         <h3>What leaves the machine</h3>
-        <p>Distro, kernel, desktop, uptime, editor and an optional now-playing track. No window titles, no shell history, no files, no IP addresses. The token is a Cloudflare secret.</p>
+        <p>Distro, kernel, desktop, uptime, editor, an optional now-playing track, and a small Guild Wars 2 summary: account, world, WvW rank, fractal level, characters and gold. The GW2 API key stays on the desktop. No window titles, no shell history, no files, no IP addresses.</p>
       </div>
       <div class="capability" data-reveal style="--delay:80ms">
         <div class="capability__icon">{{ partial "icon.html" (dict "name" "code" "size" 20) }}</div>

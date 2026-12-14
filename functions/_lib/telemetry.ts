@@ -28,6 +28,15 @@ export interface RecentGame {
   playedAt?: string;
 }
 
+export interface Gw2Stats {
+  account: string;
+  world: string;
+  wvwRank: number;
+  fractalLevel: number;
+  characters?: number;
+  goldCoins?: number;
+}
+
 export interface Report {
   host: string;
   distro: string;
@@ -41,6 +50,7 @@ export interface Report {
   language: string;
   nowPlaying: NowPlaying | null;
   recentGame: RecentGame | null;
+  gw2: Gw2Stats | null;
   reportedAt: string;
   version: number;
 }
@@ -141,6 +151,24 @@ export function sanitiseReport(input: unknown): Report | null {
     }
   }
 
+  const gw2Raw = body.gw2;
+  let gw2: Gw2Stats | null = null;
+  if (gw2Raw && typeof gw2Raw === "object") {
+    const g = gw2Raw as Record<string, unknown>;
+    const account = clean(g.account, 60);
+    const world = clean(g.world, 60);
+    if (account || world) {
+      gw2 = {
+        account,
+        world,
+        wvwRank: cleanNumber(g.wvwRank, 100_000),
+        fractalLevel: cleanNumber(g.fractalLevel, 1_000),
+        characters: cleanNumber(g.characters, 1_000) || undefined,
+        goldCoins: cleanNumber(g.goldCoins, 1_000_000_000_000) || undefined,
+      };
+    }
+  }
+
   const report: Report = {
     host: clean(body.host) || "desktop",
     distro: clean(body.distro),
@@ -154,11 +182,12 @@ export function sanitiseReport(input: unknown): Report | null {
     language: clean(body.language, 40),
     nowPlaying,
     recentGame,
+    gw2,
     reportedAt: new Date().toISOString(),
     version: REPORT_VERSION,
   };
 
-  if (!report.distro && !report.editor && !report.project) return null;
+  if (!report.distro && !report.editor && !report.project && !report.gw2) return null;
   return report;
 }
 

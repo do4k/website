@@ -1590,6 +1590,85 @@ ol {
   color: var(--green);
 }
 
+.now-gw2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.95rem 1.35rem;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(77, 141, 255, 0.07), transparent 65%);
+}
+
+.now-gw2[hidden] {
+  display: none;
+}
+
+.now-gw2__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.now-gw2__brand svg {
+  width: 14px;
+  height: 14px;
+  color: var(--blue);
+}
+
+.now-gw2__brand b {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
+.now-gw2__brand b:empty {
+  display: none;
+}
+
+.now-gw2__brand b::before {
+  content: "·";
+  margin-right: 0.45rem;
+  color: var(--faint);
+}
+
+.now-gw2__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.3rem;
+}
+
+.now-gw2__stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 56px;
+}
+
+.now-gw2__stats small {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.now-gw2__stats b {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
 .now-panel__foot {
   display: flex;
   flex-wrap: wrap;
@@ -3776,6 +3855,19 @@ body.cheat .hero h1 .grad {
 
   .now-tile:last-child {
     border-bottom: 0;
+  }
+
+  .now-gw2 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .now-gw2__stats {
+    gap: 0.5rem 0.9rem;
+  }
+
+  .now-gw2__stats div {
+    min-width: 48px;
   }
 
   .now-tile:nth-child(-n + 2) {
