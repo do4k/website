@@ -29,7 +29,8 @@ install -m 0644 "$HERE/oak-telemetry.service" "$UNIT_DIR/oak-telemetry.service"
 install -m 0644 "$HERE/oak-telemetry.timer" "$UNIT_DIR/oak-telemetry.timer"
 
 systemctl --user daemon-reload
-systemctl --user enable --now oak-telemetry.timer
+systemctl --user enable oak-telemetry.timer
+systemctl --user restart oak-telemetry.timer
 
 cat <<EOF
 
