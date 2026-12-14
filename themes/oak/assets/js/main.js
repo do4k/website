@@ -695,7 +695,10 @@
     }, 1800);
 
     terminal.addEventListener("click", (e) => {
-      if (!e.target.closest("a")) input.focus();
+      if (e.target.closest("a")) return;
+      const selection = window.getSelection();
+      if (selection && selection.toString().length > 0) return;
+      input.focus();
     });
   }
 
