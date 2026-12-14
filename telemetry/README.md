@@ -180,18 +180,18 @@ Optional. The reporter can read basic hardware stats from an SSH-accessible NAS 
 
 ```json
 "nas": {
-  "host": "nas",
+  "host": "dannas.local",
   "user": "dan",
   "port": 2424,
   "ssh_key": "~/.ssh/oak_nas_ed25519"
 },
 "immich": {
-  "url": "http://nas:2283",
+  "url": "http://dannas.local:2283",
   "api_key": "..."
 }
 ```
 
-**NAS:** SSH key authentication is required, so the timer never needs a password. The reporter runs a small read-only command for uptime, load average, memory and thermal temperature. No files are read and no shell access is stored.
+**NAS:** SSH key authentication is required, so the timer never needs a password. The reporter calls `ssh -F /dev/null` directly with the configured host, user, port and key, so it does not depend on `~/.ssh/config` and works inside the hardened systemd sandbox. Use the real hostname or IP for `host`, not a `~/.ssh/config` alias. The reporter runs a small read-only command for uptime, load average, memory and thermal temperature. No files are read and no shell access is stored.
 
 **Immich:** create a read-only API key with `asset.read`, `asset.statistics`, `server.about` and `server.storage`. `server.statistics` is admin-only and optional; without it the photo and video counts are scoped to the API key's user. The reporter sends only aggregate counts, library usage, disk free space, Immich version and the latest upload time. It never sends thumbnails, filenames, albums, people or user names.
 

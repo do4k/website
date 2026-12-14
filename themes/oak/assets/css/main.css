@@ -4023,6 +4023,18 @@ body.cheat .hero h1 .grad {
     border-bottom: 0;
   }
 
+  .now-panel__title {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+
+  .now-panel__sources {
+    border-left: 0;
+    margin-left: 0;
+    padding-left: 0;
+    flex-basis: 100%;
+  }
+
   .now-tabs {
     padding-inline: 0.5rem;
   }

@@ -21,9 +21,9 @@
     "now_playing_file": "~/.config/oak-telemetry/now-playing.json"
   },
   "nas": {
-    "host": "nas",
-    "user": "",
-    "port": 22,
+    "host": "dannas.local",
+    "user": "dan",
+    "port": 2424,
     "ssh_key": "~/.ssh/oak_nas_ed25519"
   },
   "immich": {

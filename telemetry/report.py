@@ -636,6 +636,7 @@ def nas_stats(config: dict) -> dict | None:
 
     args = [
         "ssh",
+        "-F", "/dev/null",
         "-o", "BatchMode=yes",
         "-o", "StrictHostKeyChecking=accept-new",
         "-o", "ConnectTimeout=5",
