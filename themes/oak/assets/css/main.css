@@ -1596,6 +1596,14 @@ ol {
   border-top: 1px solid var(--line);
 }
 
+.now-media.is-single {
+  grid-template-columns: 1fr;
+}
+
+.now-media__item[hidden] {
+  display: none;
+}
+
 .now-media__item {
   min-width: 0;
   padding: 1rem 1.35rem;

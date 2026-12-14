@@ -125,9 +125,20 @@
     setStat("wvwRank", gw2.wvwRank);
   }
 
-  function renderLastSong(song) {
+  function renderLastSong(song, current) {
     const title = panel.querySelector('[data-last-song="title"]');
     const meta = panel.querySelector('[data-last-song="meta"]');
+    const item = panel.querySelector("[data-media-song]");
+    const media = panel.querySelector(".now-media");
+    const duplicate =
+      current &&
+      song &&
+      song.title === current.title &&
+      (song.artist || "") === (current.artist || "");
+
+    if (item) item.hidden = Boolean(duplicate);
+    if (media) media.classList.toggle("is-single", Boolean(duplicate));
+
     if (song && song.title) {
       if (title) title.textContent = song.title;
       const bits = [
@@ -186,7 +197,7 @@
       set("playing", "Quiet on the speakers", "no media reported");
     }
 
-    renderLastSong(data.lastPlayedSong);
+    renderLastSong(data.lastPlayedSong, data.nowPlaying);
     renderLastGame(data.recentGame);
     renderGw2(data.gw2);
 

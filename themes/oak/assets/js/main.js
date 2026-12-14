@@ -627,7 +627,12 @@
         line(`  <span class="dim">editor</span>    ${escapeHtml(d.editor || "unknown")}${d.project ? ` <span class="dim">· ${escapeHtml(d.project)}</span>` : ""}`);
         if (d.nowPlaying?.title) {
           line(`  <span class="dim">playing</span>   ${escapeHtml(d.nowPlaying.title)} <span class="dim">· ${escapeHtml(d.nowPlaying.artist || d.nowPlaying.source || "now playing")}</span>`);
-        } else if (d.lastPlayedSong?.title) {
+        }
+        const sameSong =
+          d.nowPlaying?.title &&
+          d.lastPlayedSong?.title === d.nowPlaying.title &&
+          (d.lastPlayedSong?.artist || "") === (d.nowPlaying.artist || "");
+        if (d.lastPlayedSong?.title && !sameSong) {
           const bits = [d.lastPlayedSong.artist, d.lastPlayedSong.source].filter(Boolean).join(" · ");
           line(`  <span class="dim">last song</span> ${escapeHtml(d.lastPlayedSong.title)} <span class="dim">· ${escapeHtml(bits || "unknown")}</span>`);
         }

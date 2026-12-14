@@ -149,7 +149,7 @@ There is no public listening-history API, so the reporter supports two local sou
 
    The file is ignored if it has not been touched for two hours, so stale tracks disappear on their own.
 
-If neither source has a track, `nowPlaying` is null. The reporter remembers the last non-null track in `~/.local/state/oak-telemetry/state.json` (or `$STATE_DIRECTORY` under systemd) and sends it as `lastPlayedSong`. The site shows that separately from the most recent Steam game. Only the latest track is kept, not a listening history.
+If neither source has a track, `nowPlaying` is null. The reporter remembers the last non-null track in `~/.local/state/oak-telemetry/state.json` (or `$STATE_DIRECTORY` under systemd) and sends it as `lastPlayedSong`. The site shows that separately from the most recent Steam game. Only the latest track is kept, not a listening history. While the same track is currently playing, the site hides the last-played-song block so it does not duplicate the Now Playing tile. It reappears when playback stops.
 
 The systemd service uses `StateDirectory=oak-telemetry` so it can write this file while the rest of the home directory stays read-only.
 

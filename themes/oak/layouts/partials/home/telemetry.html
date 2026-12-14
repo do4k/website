@@ -45,12 +45,12 @@
       </div>
 
       <div class="now-media">
-        <div class="now-media__item">
+        <div class="now-media__item" data-media-song>
           <div class="now-tile__label">{{ partial "icon.html" (dict "name" "music" "size" 13) }} last played song</div>
           <div class="now-tile__value" data-last-song="title">{{ with $now.lastPlayedSong }}{{ .title | default "nothing yet" }}{{ else }}nothing yet{{ end }}</div>
           <div class="now-tile__meta" data-last-song="meta">{{ with $now.lastPlayedSong }}{{ .artist | default .source | default "no song reported" }}{{ else }}no song reported{{ end }}</div>
         </div>
-        <div class="now-media__item">
+        <div class="now-media__item" data-media-game>
           <div class="now-tile__label">{{ partial "icon.html" (dict "name" "gamepad" "size" 13) }} last played game</div>
           <div class="now-tile__value" data-last-game="title">{{ with $now.recentGame }}{{ .name | default "nothing yet" }}{{ else }}nothing yet{{ end }}</div>
           <div class="now-tile__meta" data-last-game="meta">{{ with $now.recentGame }}{{ .source | default "Steam" }}{{ else }}no game reported{{ end }}</div>
