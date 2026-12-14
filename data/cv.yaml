@@ -61,18 +61,25 @@ experience:
     role: Software Engineer
     period: Oct 2020 to May 2021
     location: Bristol, UK
-    summary: "Automated learner records for training providers."
+    summary: "Individual Learner Record (ILR) systems for training providers."
     bullets:
-      - "Consumed data from multiple services to automate individualised learner records, letting training providers submit records and claim funding for students."
-    stack: [".NET", "SQL"]
+      - "Maintained the systems that build the Individual Learner Record (ILR), pulling data from multiple services and assembling it into one XML document for submission to the government."
+      - "The automation let training providers submit records and claim funding for their students."
+    stack: [".NET", "XML", "SQL"]
+
+  - company: WPC Software
+    role: Software Engineer
+    period: Jun 2018 to May 2020
+    location: Bristol, UK
+    summary: "COMPACT, the Missing People case management software, built with VB.NET and jQuery."
+    bullets:
+      - "Built and maintained features for COMPACT, the Missing People case management software, using VB.NET and jQuery."
+    stack: ["VB.NET", "jQuery"]
 
 earlier:
   - company: Anana Ltd
     role: Software Engineer
     period: May 2020 to Oct 2020
-  - company: WPC Software
-    role: Software Engineer
-    period: Jun 2018 to May 2020
   - company: Original Software
     role: Apprentice Software Engineer
     period: Nov 2012 to Jul 2013
@@ -93,7 +100,7 @@ skills:
   - group: Cloud & DevOps
     items: ["AWS", "Azure", "Kubernetes", "Terraform", "GitHub Actions", "CI/CD"]
   - group: Data & messaging
-    items: ["Kafka", "Azure Service Bus", "DynamoDB", "PostgreSQL", "SQL Server"]
+    items: ["Kafka", "Azure Service Bus", "DynamoDB", "PostgreSQL", "SQL Server", "XML"]
   - group: Practices
     items: ["Platform consolidation", "Performance", "Observability", "Mentoring", "Technical writing", "AI-assisted development"]
 

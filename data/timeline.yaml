@@ -19,6 +19,20 @@
   text: "Scala microservices for smart meter booking, OVO's first AWS Lambda proof of concept, and .NET tooling for a 3.5 million customer migration."
   chips: ["Scala", "AWS Lambda", ".NET"]
 
+- when: "2020 to 2021"
+  title: "Software Engineer"
+  org: "Bud Systems"
+  current: false
+  text: "Maintained the systems that build the Individual Learner Record (ILR), assembling data from multiple services into one XML document for submission to the government."
+  chips: ["C#", ".NET", "XML", "SQL"]
+
+- when: "2018 to 2020"
+  title: "Software Engineer"
+  org: "WPC Software"
+  current: false
+  text: "Worked on COMPACT, the Missing People case management software, in VB.NET and jQuery."
+  chips: ["VB.NET", "jQuery"]
+
 - when: "Since 2011"
   title: "Open-source maintainer"
   org: "Various"
