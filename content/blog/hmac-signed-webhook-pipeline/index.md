@@ -3,7 +3,7 @@ title: "Billing the Ads: Building an HMAC-Signed Webhook Pipeline with Zero-Down
 date: "2026-12-15T10:00:00+00:00"
 author: "Dan Oak"
 description: "How we built a charge ingestion pipeline in C#: HMAC-SHA256 webhook authentication, dual-key rotation, idempotency, and the path from a signed webhook to a partner invoice."
-draft: true
+draft: false
 tags: ["HMAC", "Security", "Webhooks", "C#", "System Design", "Key Rotation"]
 categories: ["Development", "Dev Log"]
 ---
