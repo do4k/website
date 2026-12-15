@@ -15,7 +15,7 @@ If you've ever wondered what happens between "an ad platform says *this restaura
 Our retail media platform bills us for the clicks and impressions generated when restaurants run sponsored listing campaigns. Those charges arrive at our front door as webhooks:
 
 ```
-Ad platform ──POST /retail-media/{tenant}/charges──▶ API gateway ──▶ Charge intake service
+Ad platform ──signed webhook POST──▶ API gateway ──▶ Charge intake service
                                                                           │  (HMAC auth, idempotency, queue)
                                                                           ▼
                                                             Kafka: ChargeReceived event
@@ -43,7 +43,7 @@ The journey to the answer was not straight. We went through three iterations:
 
 1. **Basic Auth at the gateway** : our first plan was to let the API gateway handle HTTP Basic Authentication natively. Turns out that's not a supported auth mechanism at the gateway level.
 1. **OIDC** : we were then advised to use OIDC for service-to-service auth. Nobody could give us clear guidance on how to configure it for an *external* webhook sender, so the approach stalled.
-1. **HMAC-SHA256 (chosen)** : we settled on application-level signature verification, because it's the pattern the ad platform natively supports (they sign every webhook with an `X-TS-Signature-256` header), and it's the same approach already running in production in a sibling service. It's also the same scheme GitHub uses for webhook signatures, so if you've ever verified one of those, you already understand the concept.
+1. **HMAC-SHA256 (chosen)** : we settled on application-level signature verification, because it's the pattern the ad platform natively supports (they sign every webhook with an `X-Signature-256` header), and it's the same approach already running in production in a sibling service. It's also the same scheme GitHub uses for webhook signatures, so if you've ever verified one of those, you already understand the concept.
 
 Why application-level and not gateway-level? Three reasons:
 
@@ -53,7 +53,7 @@ Why application-level and not gateway-level? Three reasons:
 
 ## The signature check itself
 
-The ad platform computes `HMAC-SHA256(secret, body)` over the raw request body and sends it as `sha256=<hex>` in the `X-TS-Signature-256` header. We recompute the same hash with our stored secret and compare. The validator is deliberately tiny:
+The ad platform computes `HMAC-SHA256(secret, body)` over the raw request body and sends it as `sha256=<hex>` in the `X-Signature-256` header. We recompute the same hash with our stored secret and compare. The validator is deliberately tiny:
 
 ```csharp
 public bool IsValid(string secret, byte[] payload, string signature)
@@ -158,6 +158,12 @@ Downstream lives the billing pipeline. The first service there is a **charge wor
 Next comes the **aggregator**, which consumes those billable-item events and projects them into a DynamoDB billing store: the aggregated per-partner, per-week invoice data. From there, the **scheduler** runs weekly (midnight Sunday, cron job) and hands the aggregated charges to the invoicing team's API.
 
 So the full journey of one charge is: *signed webhook, authenticated, deduped, queued, published to Kafka, gated, deduped again at order level, aggregated into the billing store, invoiced.* Five different "have we seen this before?" checks, because each hop has a different failure mode. Redundant? A little. But every one of them has caught something in production.
+
+## The next improvement: a durable queue
+
+The channel approach solved the timeout problem, but it has a weakness I'm not happy with: it's in-memory. We return `202 Accepted` before the charge is actually processed, so if a pod dies hard (an OOM kill, a node failure) rather than shutting down gracefully, anything sitting in its channel is lost, and the sender believes those charges were accepted. The graceful-shutdown drain covers deploys, but it can't cover a crash.
+
+A more persistent queue would close that gap. Something like SQS (or even a Kafka topic at the edge) means the message outlives the pod: if a worker dies, another worker picks the item up from the queue instead of it vanishing with the dead pod. The trade-offs are real: an extra hop of latency, more moving parts, and at-least-once delivery semantics that put even more weight on the idempotency checks we already have. But for a pipeline where a dropped charge is a dropped invoice, durability at the edge is worth it. It's the first thing I'd change if I rebuilt this today.
 
 ## Lessons learned
 
